@@ -3,423 +3,468 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClearWater | Giải Pháp Lọc Nước Dã Chiến</title>
+    <title>ClearWater | Giải Pháp Lọc Nước Dã Chiến - OPC 2026</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation CDN -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        .gradient-text { background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-bg { background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=2070&auto=format&fit=crop') center/cover; }
-        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.90)),
+                url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+        }
         @keyframes pulse-red {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.03); color: #ef4444; }
+            50% { opacity: 0.72; transform: scale(1.03); color: #ef4444; }
         }
-        .animate-pulse-red { animation: pulse-red 2s infinite ease-in-out; }
-
-        /* Flip Card 3D CSS */
-        .perspective { perspective: 1000px; }
-        .preserve-3d { transform-style: preserve-3d; }
-        .backface-hidden { backface-visibility: hidden; }
-        .rotate-y-180 { transform: rotateY(180deg); }
-
-        /* 3D Viewer CSS */
-        #viewer-container {
-            position: relative; width: 100%; height: 75vh; min-height: 600px;
-            background: #f3f5f8; border-radius: 1.5rem; overflow: hidden;
+        .animate-pulse-red {
+            animation: pulse-red 2s infinite ease-in-out;
         }
-        #c { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-        .p { position: absolute; background: #fffffff0; border: 1px solid #d5dbe3; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #1b2430; font-family: system-ui, sans-serif; }
-        #ctl { left: 12px; top: 12px; width: 250px; max-height: calc(100% - 24px); overflow: auto; z-index:10; }
-        #info { right: 12px; top: 12px; width: 310px; max-height: calc(100% - 24px); overflow: auto; z-index:10; }
-        label { display: block; font-size: 12px; color: #5b6676; margin-top: 8px; }
-        input[type=range] { width: 100%; accent-color: #1c8fd1; }
-        button.btn-3d { margin-top: 10px; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: #1c8fd1; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; transition:0.2s;}
-        button.btn-3d:hover { opacity:0.8;}
-        button.pb { background: none; color: #1b2430; border: 1px solid #d5dbe3; margin: 3px 0 0; padding: 5px 8px; text-align: left; font-weight: 500; font-size: 13px; width: 100%; cursor: pointer;}
-        button.pb.on { border-color: #1c8fd1; color: #1c8fd1; }
-        h3.threed-title { margin: 0 0 6px; font-size: 15px; font-weight:bold; }
-        .k { color: #1c8fd1; font-weight: 600; }
-        #det { margin-bottom: 8px; padding-bottom: 8px; } #det p { margin: 6px 0; }
-        #tip { position: absolute; pointer-events: none; background: #1b2430; color: #f3f5f8; padding: 3px 8px; border-radius: 6px; font-size: 12px; display: none; z-index:20; }
-        #ro { margin-top: 8px; color: #5b6676; font-size: 12px; }
-        @media(max-width:700px) { #info { top: auto; bottom: 8px; right: 8px; left: 8px; width: auto; max-height: 36%; } #ctl { width: 190px; max-height: 55%; } }
+        /* Trục timeline chuyển màu */
+        .timeline-spine {
+            background: linear-gradient(180deg, #10b981 0%, #059669 52%, #2563eb 70%, #4f46e5 100%);
+        }
+        /* Thẻ radio chọn phiên bản sản phẩm */
+        .product-radio:checked + label {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+        }
+        /* Tab 3D */
+        .viewer-tab.active {
+            background: linear-gradient(135deg, #0284c7 0%, #0891b2 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
+        }
+        /* Fallback chống ẩn trắng nếu AOS CDN lỗi */
+        body.no-aos [data-aos] {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+<body class="bg-slate-50 text-slate-800 antialiased">
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-black tracking-tighter text-blue-900">Clear<span class="text-blue-500">Water.</span></div>
-            <div class="flex gap-4 items-center">
-                <a href="#origin" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition hidden lg:block">Bão Lũ</a>
-                <a href="#history" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition hidden lg:block">Lịch Sử</a>
-                <a href="#team" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition hidden lg:block">Đội Ngũ</a>
-                <a href="#3d-showcase" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition hidden md:block">Mô Hình 3D</a>
-                <a href="#order" class="px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-full hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">Đặt Hàng Ngay</a>
+    <!-- ================= 1. NAVBAR CỐ ĐỊNH ================= -->
+    <nav class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-white/80 border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#top" class="text-2xl font-black tracking-tighter text-blue-900 shrink-0">
+                Clear<span class="text-sky-500">Water.</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-6">
+                <a href="#origin" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition whitespace-nowrap">Bối Cảnh</a>
+                <a href="#products" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition whitespace-nowrap">Phiên Bản</a>
+                <a href="#cost-analysis" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition whitespace-nowrap">Ưu &amp; Nhược Điểm</a>
+                <a href="#history" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition whitespace-nowrap">Timeline</a>
+                <a href="#team" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition whitespace-nowrap">Thành Viên</a>
+                <a href="#3d-showcase" class="text-sm font-semibold text-slate-600 hover:text-sky-600 transition whitespace-nowrap">Mô Hình 3D</a>
+                <a href="#order" class="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold rounded-full shadow-lg shadow-sky-500/25 transition whitespace-nowrap">
+                    Đặt Hàng
+                </a>
             </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="mobileMenuBtn" type="button" aria-label="Mở menu" aria-expanded="false"
+                class="lg:hidden p-2 rounded-xl text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+                <svg id="iconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="iconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1.5 shadow-xl">
+            <a href="#origin" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Bối Cảnh</a>
+            <a href="#products" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Phiên Bản</a>
+            <a href="#cost-analysis" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Ưu &amp; Nhược Điểm</a>
+            <a href="#history" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Timeline</a>
+            <a href="#team" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Thành Viên</a>
+            <a href="#3d-showcase" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700">Mô Hình 3D</a>
+            <a href="#order" class="mobile-link block px-4 py-3 mt-2 rounded-xl text-sm font-bold text-center text-white bg-sky-600 hover:bg-sky-700 shadow-md">Đặt Hàng</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-bg min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
-        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
+    <!-- ================= 2. HERO SECTION (KHÔNG CÓ 3 THẺ KPI 2/3/6) ================= -->
+    <section id="top" class="hero-bg min-h-screen flex items-center justify-center px-4 sm:px-6 relative overflow-hidden pt-20">
+        <!-- Hiệu ứng ánh sáng xanh dịu -->
+        <div class="pointer-events-none absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="pointer-events-none absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
 
-        <div class="text-center z-10 max-w-4xl mt-20" data-aos="fade-up" data-aos-duration="1000">
-            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+        <div class="text-center z-10 max-w-4xl mx-auto py-12" data-aos="fade-up" data-aos-duration="900">
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight">
                 Thiết Kế Đột Phá.<br>
                 <span class="gradient-text">Sinh Tồn Thông Minh.</span>
             </h1>
-            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Khám phá máy lọc nước dã chiến tận dụng vật liệu tái chế. Tối ưu chi phí gấp 10 lần, dễ dàng chế tạo tại chỗ để ứng phó với mọi tình huống thiên tai khẩn cấp.
+            <p class="text-base sm:text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                ClearWater phát triển hai hướng sản phẩm phù hợp từng hoàn cảnh thực tế:
+                <strong class="text-white">Bản Cơ bản (Standard)</strong> gọn nhẹ cho leo núi, trekking, du lịch xa nguồn nước sạch — và
+                <strong class="text-sky-300">Pro V2</strong> tối ưu chống kẹt phù sa cho môi trường bão lũ khẩn cấp.
             </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#origin" class="px-8 py-4 bg-white text-blue-900 font-bold rounded-full hover:scale-105 transition-transform duration-300">Bối Cảnh Bão Lũ Miền Trung</a>
-                <a href="#3d-showcase" class="px-8 py-4 border-2 border-white/30 text-white font-bold rounded-full hover:bg-white/10 transition-colors duration-300">Mô Hình 3D Sơ Khai</a>
+            <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center items-center">
+                <a href="#products" class="w-full sm:w-auto px-7 py-3.5 bg-white text-blue-950 font-bold rounded-full hover:scale-105 transition-transform duration-300 shadow-lg">
+                    Khám Phá 2 Phiên Bản
+                </a>
+                <a href="#3d-showcase" class="w-full sm:w-auto px-7 py-3.5 bg-sky-500/90 hover:bg-sky-400 text-slate-950 font-bold rounded-full hover:scale-105 transition duration-300 shadow-lg shadow-sky-500/30">
+                    Khảo Sát 3D
+                </a>
+                <a href="#origin" class="w-full sm:w-auto px-7 py-3.5 border-2 border-white/30 text-white font-bold rounded-full hover:bg-white/10 transition-colors duration-300">
+                    Bối Cảnh Bão Lũ Miền Trung
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Origin Purpose Section -->
-    <section id="origin" class="py-24 bg-white relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Bối Cảnh Cấp Thiết & Mục Đích Hình Thành</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mt-2 mb-4">Thảm Họa Bão Lũ Miền Trung & Nỗi Lo Khát Sạch</h2>
-                <p class="text-slate-600 max-w-3xl mx-auto text-lg leading-relaxed">
+    <!-- ================= 3. BỐI CẢNH BÃO LŨ MIỀN TRUNG & MỤC ĐÍCH ================= -->
+    <section id="origin" class="py-20 sm:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span class="text-sky-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Bối Cảnh Cấp Thiết &amp; Mục Đích Hình Thành</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mt-2 mb-4 tracking-tight">Thảm Họa Bão Lũ Miền Trung &amp; Nỗi Lo Khát Sạch</h2>
+                <p class="text-slate-600 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed">
                     Trong lịch sử thiên tai miền Trung, những cơn bão lớn thường gây ra ngập lụt diện rộng, chia cắt hoàn toàn giao thông. Người dân bị cô lập dài ngày, thiếu thốn trầm trọng lương thực, đồ ăn và nước uống sạch.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <!-- 2 ảnh thực tế kèm chú thích chính xác -->
+            <div class="grid md:grid-cols-2 gap-8 mb-14">
                 <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-slate-900 group" data-aos="fade-right">
-                    <img src="https://cdn2.tuoitre.vn/nld/2017/photo-1-1510110997357.jpg" alt="Hội An" class="w-full h-[380px] object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-5">
-                        <p class="text-white font-medium text-sm">Vẻ rầu rĩ của người phụ nữ trong lúc lội nước ngập trên con phố ở Hội An (tháng 11-2017).</p>
-                        <p class="text-xs text-blue-400 mt-1 font-semibold">Ảnh: Reuters / Báo Tuổi Trẻ</p>
+                    <img src="https://cdn2.tuoitre.vn/nld/2017/photo-1-1510110997357.jpg" alt="Người dân lội nước lụt tại Hội An" class="w-full h-[340px] sm:h-[380px] object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/75 to-transparent p-5">
+                        <p class="text-white font-medium text-sm leading-relaxed">Vẻ rầu rĩ của người phụ nữ trong lúc lội nước ngập trên con phố ở Hội An trong đợt bão lũ do bão Damrey gây ra (tháng 11-2017).</p>
+                        <p class="text-xs text-sky-400 mt-1.5 font-semibold">Ảnh: Reuters / Báo Tuổi Trẻ</p>
                     </div>
                 </div>
                 <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-slate-900 group" data-aos="fade-left">
-                    <img src="https://imgnvsk.vnanet.vn/MediaUpload/Content/2024/9/11/893-mua-lu-song-bui-ngap-chuong-my-11092024-03.jpg" alt="Mưa lũ" class="w-full h-[380px] object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-5">
-                        <p class="text-white font-medium text-sm">Toàn cảnh khu dân cư chìm trong biển nước lũ chia cắt.</p>
-                        <p class="text-xs text-blue-400 mt-1 font-semibold">Ảnh: TTXVN</p>
+                    <img src="https://imgnvsk.vnanet.vn/MediaUpload/Content/2024/9/11/893-mua-lu-song-bui-ngap-chuong-my-11092024-03.jpg" alt="Mưa lũ ngập lụt tại Việt Nam" class="w-full h-[340px] sm:h-[380px] object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/75 to-transparent p-5">
+                        <p class="text-white font-medium text-sm leading-relaxed">Toàn cảnh khu dân cư chìm trong biển nước lũ chia cắt.</p>
+                        <p class="text-xs text-sky-400 mt-1.5 font-semibold">Ảnh: TTXVN</p>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 shadow-2xl border border-slate-800" data-aos="zoom-in">
-                <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center">Thống Kê Thiệt Hại & Nguy Cơ Y Tế Vùng Lũ</h3>
-                <div class="grid md:grid-cols-3 gap-8 text-center mb-8">
+            <!-- Khung thống kê thiệt hại -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl border border-slate-800" data-aos="zoom-in">
+                <h3 class="text-2xl md:text-3xl font-bold mb-8 text-center">Thống Kê Thiệt Hại &amp; Nguy Cơ Y Tế Vùng Lũ</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-center mb-8">
                     <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
-                        <span class="text-gray-400 block text-sm mb-2">Thương vong & Mất tích (Bão số 12)</span>
+                        <span class="text-slate-400 block text-sm mb-2">Thương vong &amp; Mất tích (Bão số 12)</span>
                         <div class="text-4xl font-black animate-pulse-red">107+ người</div>
+                        <p class="text-xs text-slate-400 mt-2">Thiệt mạng và mất tích do lật tàu thuyền và sạt lở đất.</p>
                     </div>
                     <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
-                        <span class="text-gray-400 block text-sm mb-2">Thời gian cô lập tối đa</span>
+                        <span class="text-slate-400 block text-sm mb-2">Thời gian cô lập tối đa ghi nhận</span>
                         <div class="text-4xl font-black text-amber-400">7 - 15 ngày</div>
+                        <p class="text-xs text-slate-400 mt-2">Các xã vùng sâu, vùng rốn lũ bị nước cô lập hoàn toàn, lực lượng cứu trợ chưa thể tiếp cận ngay.</p>
                     </div>
                     <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
-                        <span class="text-gray-400 block text-sm mb-2">Nguy cơ bệnh dịch do thiếu nước sạch</span>
+                        <span class="text-slate-400 block text-sm mb-2">Nguy cơ bệnh dịch do thiếu nước sạch</span>
                         <div class="text-4xl font-black text-red-400 animate-pulse-red">Sau 48 - 72h</div>
+                        <p class="text-xs text-slate-400 mt-2">Thời điểm cực kỳ nguy hiểm nếu thiếu nước sạch &amp; đồ ăn.</p>
                     </div>
                 </div>
+
+                <!-- Khung cảnh báo đỏ 48 - 72 giờ -->
                 <div class="bg-slate-800/90 border border-red-500/50 rounded-2xl p-6 mb-6">
-                    <h4 class="text-red-400 font-bold text-lg mb-3 flex items-center gap-2">Vì sao mốc 48 - 72 giờ lại cực kỳ nguy hiểm?</h4>
-                    <ul class="space-y-2 text-slate-300 text-sm md:text-base leading-relaxed list-disc pl-5">
-                        <li><strong>Mất cân bằng điện giải và suy thận cấp:</strong> Cơ thể không được bù nước sẽ dẫn đến cô đặc máu.</li>
-                        <li><strong>Bùng phát dịch bệnh truyền nhiễm:</strong> Sau 48-72 giờ, vi khuẩn E. coli, tả, lỵ bùng phát mạnh.</li>
-                        <li><strong>Suy kiệt hệ miễn dịch:</strong> Thiếu nước kết hợp với đói ăn và lạnh giá làm suy giảm sức đề kháng.</li>
+                    <h4 class="text-red-400 font-bold text-lg mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        Vì sao mốc 48 - 72 giờ thiếu nước sạch lại cực kỳ nguy hiểm?
+                    </h4>
+                    <ul class="space-y-2.5 text-slate-300 text-sm md:text-base leading-relaxed list-disc pl-5">
+                        <li><strong>Mất cân bằng điện giải và suy thận cấp:</strong> Cơ thể không được bù nước sẽ nhanh chóng dẫn đến cô đặc máu, huyết áp sụt giảm nghiêm trọng, các cơ quan nội tạng (đặc biệt là thận) ngừng hoạt động lọc độc tố.</li>
+                        <li><strong>Bùng phát dịch bệnh truyền nhiễm qua đường tiêu hóa:</strong> Khi nguồn nước dự trữ cạn kiệt, người dân buộc phải dùng nước lũ hoặc nước giếng bị ô nhiễm phân gia súc, xác động vật và hóa chất nông nghiệp. Sau 48-72 giờ, vi khuẩn như <em>E. coli</em>, tả, lỵ và thương hàn bùng phát mạnh gây tiêu chảy cấp, mất nước ồ ạt dẫn đến tử vong.</li>
+                        <li><strong>Suy kiệt hệ miễn dịch:</strong> Thiếu nước kết hợp với đói ăn và tình trạng lạnh giá ngâm mình trong nước lũ làm suy giảm sức đề kháng đột ngột, khiến người già và trẻ nhỏ dễ gục ngã trước khi đội cứu trợ tiếp cận.</li>
                     </ul>
                 </div>
+
+                <p class="text-slate-300 text-center max-w-3xl mx-auto leading-relaxed text-sm sm:text-base">
+                    Đó chính là động lực cốt lõi để nhóm nghiên cứu phát triển <strong>ClearWater</strong>: Thiết bị lọc nước dã chiến giúp người dân tự chủ nguồn nước sơ lọc trong những ngày đầu tiên bị bão lũ chia cắt hoặc khi đi xa nguồn nước sạch.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- Evolution History Section -->
-    <section id="history" class="py-24 bg-slate-50 border-y border-slate-200">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Hành trình phát triển</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Từ Thiết Kế Sơ Khai Đến Hiện Tại</h2>
-                <p class="text-slate-500 max-w-2xl mx-auto">Nhìn lại chặng đường biến ý tưởng ban đầu thành hiện thực thông qua timeline chi tiết của dự án.</p>
+    <!-- ================= 4. HAI PHIÊN BẢN SẢN PHẨM ================= -->
+    <section id="products" class="py-20 sm:py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
+                <span class="text-sky-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Hai Hướng Phát Triển</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4 tracking-tight">Hai Phiên Bản Sản Phẩm ClearWater</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Lựa chọn đúng cấu trúc lọc phù hợp với điều kiện nguồn nước: tối ưu gọn nhẹ khi đi dã ngoại hay tối ưu chống kẹt phù sa trong mùa bão lũ.
+                </p>
             </div>
 
-            <div class="relative border-l-2 border-blue-500 ml-4 md:ml-32 space-y-10 pl-6 md:pl-10">
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full uppercase">Giai đoạn nền móng</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Mô hình 3D & Thiết kế sơ khai ban đầu</h3>
-                    <p class="text-slate-600 mt-1">Khởi nguồn với cấu trúc 3D trực quan đầu tiên: tận dụng vỏ chai PET làm cột lọc.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">22/10</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Chốt sản phẩm + Định hướng làm việc</h3>
-                    <p class="text-slate-600 mt-1">Thống nhất quy mô dự án, xác định rõ mục tiêu hướng đến giải pháp lọc nước dã chiến.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">25/10</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Bộ nhận diện thương hiệu</h3>
-                    <p class="text-slate-600 mt-1">Hoàn thiện Avatar, ảnh bìa và xây dựng trang Fanpage chính thức.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">26/10 - 30/10</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Sketch cấu trúc sơ lược + Nguyên liệu</h3>
-                    <p class="text-slate-600 mt-1">Phác thảo cấu trúc thủ công và tổng hợp danh sách nguyên liệu.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">30/11</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Hoàn thiện thiết kế điện tử & Poster</h3>
-                    <p class="text-slate-600 mt-1">Số hóa thiết kế máy lọc nước, thiết kế poster và quay video tư liệu.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">04/12</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Luyện tập vòng khởi động 1</h3>
-                    <p class="text-slate-600 mt-1">Quay source thực tế quá trình lọc nước của sản phẩm.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">06/12</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Sản xuất video ngắn</h3>
-                    <p class="text-slate-600 mt-1">Hoàn thành các video ngắn giới thiệu trực quan.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">06/12 - 13/12</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Hoàn thiện các sản phẩm đầu ra</h3>
-                    <p class="text-slate-600 mt-1">Kiểm tra và đồng bộ toàn bộ tài liệu, mô hình.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">13/12</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Tham gia workshop</h3>
-                    <p class="text-slate-600 mt-1">Trưng bày sản phẩm và nhận phản hồi chuyên môn.</p>
-                </div>
-                <div class="relative" data-aos="fade-up">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-0 w-6 h-6 bg-green-600 rounded-full border-4 border-white shadow"></div>
-                    <span class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">29/12 - 04/01/2027</span>
-                    <h3 class="text-xl font-bold text-slate-900 mt-2">Nộp thông tin sản phẩm về BTC</h3>
-                    <p class="text-slate-600 mt-1">Hoàn tất hồ sơ vòng thi chính thức.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Team Members Section -->
-    <section id="team" class="py-24 bg-white border-t border-slate-200 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Nhà Sáng Lập & Thành Viên</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Đội Ngũ ClearWater</h2>
-                <p class="text-slate-500 max-w-2xl mx-auto">Nhấp vào thẻ của từng thành viên để lật mở xem chi tiết nhiệm vụ và liên hệ.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Chu Khải Tường -->
-                <div class="cursor-pointer perspective w-full h-[320px]" onclick="this.querySelector('.preserve-3d').classList.toggle('rotate-y-180')" data-aos="fade-up" data-aos-delay="100">
-                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d">
-                        <div class="absolute inset-0 backface-hidden bg-white border border-slate-200 shadow-lg rounded-3xl p-6 flex flex-col items-center justify-center hover:border-blue-300 transition-colors">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 p-1 mb-4 shadow-md"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-2xl font-black text-blue-600">CT</div></div>
-                            <h3 class="text-xl font-bold text-slate-800">Chu Khải Tường</h3>
-                            <span class="text-sm font-semibold text-blue-600 mt-2 bg-blue-50 px-4 py-1 rounded-full border border-blue-100">Nhóm trưởng</span>
-                            <p class="text-xs text-slate-400 mt-4 italic">Bấm để lật xem nhiệm vụ ↺</p>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white shadow-xl rounded-3xl p-6 flex flex-col items-center justify-center text-center border border-slate-700">
-                            <h4 class="font-bold text-lg mb-3 text-cyan-400">Nhiệm vụ</h4>
-                            <p class="text-sm text-slate-300 mb-5 leading-relaxed">Phát triển ý tưởng ban đầu, nghiên cứu giá vật liệu, dựng mô hình 3D sơ khai, video.</p>
-                            <div class="w-full h-px bg-slate-700 mb-4"></div>
-                            <p class="text-xs text-slate-400">📞 0919048624</p>
-                            <p class="text-xs text-slate-400 mt-1 w-full truncate px-2">✉️ riskedchu0210@hcmut.edu.vn</p>
-                        </div>
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Thẻ 1: Bản Cơ bản (Standard) -->
+                <article class="bg-white rounded-3xl border border-slate-200 shadow-lg p-7 sm:p-8 flex flex-col hover:border-sky-400 transition" data-aos="fade-right">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                            Leo núi / Trekking / Du lịch
+                        </span>
+                        <span class="text-xs font-mono font-semibold text-slate-400 uppercase">Standard</span>
                     </div>
-                </div>
-                <!-- Võ Minh Hiếu -->
-                <div class="cursor-pointer perspective w-full h-[320px]" onclick="this.querySelector('.preserve-3d').classList.toggle('rotate-y-180')" data-aos="fade-up" data-aos-delay="200">
-                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d">
-                        <div class="absolute inset-0 backface-hidden bg-white border border-slate-200 shadow-lg rounded-3xl p-6 flex flex-col items-center justify-center hover:border-blue-300 transition-colors">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-400 p-1 mb-4 shadow-md"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-2xl font-black text-indigo-600">VH</div></div>
-                            <h3 class="text-xl font-bold text-slate-800">Võ Minh Hiếu</h3>
-                            <span class="text-sm font-semibold text-indigo-600 mt-2 bg-indigo-50 px-4 py-1 rounded-full border border-indigo-100">Nhóm phó</span>
-                            <p class="text-xs text-slate-400 mt-4 italic">Bấm để lật xem nhiệm vụ ↺</p>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white shadow-xl rounded-3xl p-6 flex flex-col items-center justify-center text-center border border-slate-700">
-                            <h4 class="font-bold text-lg mb-3 text-indigo-400">Nhiệm vụ</h4>
-                            <p class="text-sm text-slate-300 mb-5 leading-relaxed">Tổng hợp thông tin liên lạc, tìm giáo viên hỗ trợ, lên ý tưởng cho các việc cần làm ban đầu.</p>
-                            <div class="w-full h-px bg-slate-700 mb-4"></div>
-                            <p class="text-xs text-slate-400">📞 0938235524</p>
-                            <p class="text-xs text-slate-400 mt-1 w-full truncate px-2">✉️ minhhieu.vo060908@hcmut.edu.vn</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Nguyễn Văn Linh -->
-                <div class="cursor-pointer perspective w-full h-[320px]" onclick="this.querySelector('.preserve-3d').classList.toggle('rotate-y-180')" data-aos="fade-up" data-aos-delay="300">
-                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d">
-                        <div class="absolute inset-0 backface-hidden bg-white border border-slate-200 shadow-lg rounded-3xl p-6 flex flex-col items-center justify-center hover:border-blue-300 transition-colors">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-slate-400 to-slate-300 p-1 mb-4 shadow-md"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-2xl font-black text-slate-600">NL</div></div>
-                            <h3 class="text-xl font-bold text-slate-800">Nguyễn Văn Linh</h3>
-                            <span class="text-sm font-semibold text-slate-600 mt-2 bg-slate-100 px-4 py-1 rounded-full border border-slate-200">Thành viên</span>
-                            <p class="text-xs text-slate-400 mt-4 italic">Bấm để lật xem nhiệm vụ ↺</p>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white shadow-xl rounded-3xl p-6 flex flex-col items-center justify-center text-center border border-slate-700">
-                            <h4 class="font-bold text-lg mb-3 text-slate-300">Nhiệm vụ</h4>
-                            <p class="text-sm text-slate-300 mb-5 leading-relaxed">Hoàn thiện poster.</p>
-                            <div class="w-full h-px bg-slate-700 mb-4"></div>
-                            <p class="text-xs text-slate-400">📞 0327910718</p>
-                            <p class="text-xs text-slate-400 mt-1 w-full truncate px-2">✉️ nguyenvanlinh1710@hcmut.edu.vn</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Nguyễn Hoàng Thiên Phước -->
-                <div class="cursor-pointer perspective w-full h-[320px]" onclick="this.querySelector('.preserve-3d').classList.toggle('rotate-y-180')" data-aos="fade-up" data-aos-delay="400">
-                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d">
-                        <div class="absolute inset-0 backface-hidden bg-white border border-slate-200 shadow-lg rounded-3xl p-6 flex flex-col items-center justify-center hover:border-blue-300 transition-colors">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-slate-400 to-slate-300 p-1 mb-4 shadow-md"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-2xl font-black text-slate-600">NP</div></div>
-                            <h3 class="text-xl font-bold text-slate-800">N.H. Thiên Phước</h3>
-                            <span class="text-sm font-semibold text-slate-600 mt-2 bg-slate-100 px-4 py-1 rounded-full border border-slate-200">Thành viên</span>
-                            <p class="text-xs text-slate-400 mt-4 italic">Bấm để lật xem nhiệm vụ ↺</p>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white shadow-xl rounded-3xl p-6 flex flex-col items-center justify-center text-center border border-slate-700">
-                            <h4 class="font-bold text-lg mb-3 text-slate-300">Nhiệm vụ</h4>
-                            <p class="text-sm text-slate-300 mb-5 leading-relaxed">Nghĩ tên dự án.</p>
-                            <div class="w-full h-px bg-slate-700 mb-4"></div>
-                            <p class="text-xs text-slate-400">📞 0938836786</p>
-                            <p class="text-xs text-slate-400 mt-1 w-full truncate px-2">✉️ tphuoc@hcmut.edu.vn</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Phạm Nguyễn Bảo Minh -->
-                <div class="cursor-pointer perspective w-full h-[320px]" onclick="this.querySelector('.preserve-3d').classList.toggle('rotate-y-180')" data-aos="fade-up" data-aos-delay="500">
-                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d">
-                        <div class="absolute inset-0 backface-hidden bg-white border border-slate-200 shadow-lg rounded-3xl p-6 flex flex-col items-center justify-center hover:border-blue-300 transition-colors">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-slate-400 to-slate-300 p-1 mb-4 shadow-md"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-2xl font-black text-slate-600">PM</div></div>
-                            <h3 class="text-xl font-bold text-slate-800">Phạm N. Bảo Minh</h3>
-                            <span class="text-sm font-semibold text-slate-600 mt-2 bg-slate-100 px-4 py-1 rounded-full border border-slate-200">Thành viên</span>
-                            <p class="text-xs text-slate-400 mt-4 italic">Bấm để lật xem nhiệm vụ ↺</p>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white shadow-xl rounded-3xl p-6 flex flex-col items-center justify-center text-center border border-slate-700">
-                            <h4 class="font-bold text-lg mb-3 text-slate-300">Nhiệm vụ</h4>
-                            <p class="text-sm text-slate-300 mb-5 leading-relaxed">Hỗ trợ hoàn thiện dự án.</p>
-                            <div class="w-full h-px bg-slate-700 mb-4"></div>
-                            <p class="text-xs text-slate-400">📞 0355332009</p>
-                            <p class="text-xs text-slate-400 mt-1 w-full truncate px-2">✉️ minh.pham.nguyen2008@hcmut.edu.vn</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- Võ Nguyệt Ánh -->
-                <div class="cursor-pointer perspective w-full h-[320px]" onclick="this.querySelector('.preserve-3d').classList.toggle('rotate-y-180')" data-aos="fade-up" data-aos-delay="600">
-                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d">
-                        <div class="absolute inset-0 backface-hidden bg-white border border-slate-200 shadow-lg rounded-3xl p-6 flex flex-col items-center justify-center hover:border-blue-300 transition-colors">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-slate-400 to-slate-300 p-1 mb-4 shadow-md"><div class="w-full h-full bg-white rounded-full flex items-center justify-center text-2xl font-black text-slate-600">VA</div></div>
-                            <h3 class="text-xl font-bold text-slate-800">Võ Nguyệt Ánh</h3>
-                            <span class="text-sm font-semibold text-slate-600 mt-2 bg-slate-100 px-4 py-1 rounded-full border border-slate-200">Thành viên</span>
-                            <p class="text-xs text-slate-400 mt-4 italic">Bấm để lật xem nhiệm vụ ↺</p>
-                        </div>
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white shadow-xl rounded-3xl p-6 flex flex-col items-center justify-center text-center border border-slate-700">
-                            <h4 class="font-bold text-lg mb-3 text-slate-300">Nhiệm vụ</h4>
-                            <p class="text-sm text-slate-300 mb-5 leading-relaxed">Lên ý tưởng chọn máy lọc nước và chọn các vật liệu làm ban đầu.</p>
-                            <div class="w-full h-px bg-slate-700 mb-4"></div>
-                            <p class="text-xs text-slate-400">📞 0785051108</p>
-                            <p class="text-xs text-slate-400 mt-1 w-full truncate px-2">✉️ anh.vo5118_ng@hcmut.edu.vn</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive 3D Section -->
-    <section id="3d-showcase" class="py-24 bg-slate-50 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Mô hình ban đầu sơ khai</span>
-                <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Giải Phẫu Kỹ Thuật <span class="text-blue-600">3D</span></h2>
-                <p class="text-slate-500 max-w-2xl mx-auto">Tương tác trực tiếp với mô hình 3D nguyên bản do đội ngũ phát triển.</p>
-            </div>
-            <div id="viewer-container" class="border border-gray-200 shadow-2xl" data-aos="zoom-in" data-aos-delay="200">
-                <canvas id="c"></canvas>
-                <div id="tip"></div>
-                <div class="p" id="ctl">
-                    <h3 class="threed-title">Portable water filter</h3>
-                    <label>Explode parts <span id="ev">0%</span></label><input id="ex" type="range" min="0" max="1" step="0.01" value="0">
-                    <button id="go" class="btn-3d">Start filtering</button>
-                    <label>Parts, top to bottom: tap for function</label>
-                    <div id="pl"></div>
-                    <div id="ro">Idle</div>
-                    <div style="font-size:12px;color:#5b6676;margin-top:6px">Drag to orbit, scroll to zoom.</div>
-                </div>
-                <div class="p" id="info">
-                    <div id="det" hidden></div>
-                    <h3 id="hw0" class="threed-title">How the filter works</h3>
-                    <ol id="hw1" style="margin:0;padding-left:18px">
-                        <li>Raw water sits in the <b>recycled PET bag</b> and flows down by gravity.</li>
-                        <li>The <b>funnel</b> gathers it and aims it into the column.</li>
-                        <li><b>Quartz sand</b> traps fine suspended mud and silt.</li>
-                        <li><b>Quartz gravel</b> supports the layers above and spreads the flow evenly.</li>
-                        <li><b>Activated carbon</b> adsorbs odors, chlorine and dissolved organics.</li>
-                        <li>The <b>spigot</b> releases clean water on demand.</li>
-                    </ol>
-                    <p id="hw2" style="margin:8px 0 0;font-size:13px">Watch the droplets turn from brown to clear as they pass each layer.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cost Comparison Section -->
-    <section id="cost-analysis" class="py-24 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div data-aos="fade-right">
-                    <h2 class="text-4xl font-extrabold mb-6">Tối Ưu Vật Liệu.<br>Tiết Kiệm <span class="text-green-400">Tối Đa.</span></h2>
-                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
-                        Chuyển đổi từ vật liệu công nghiệp sang vật liệu DIY dân dụng không chỉ giải quyết bài toán chuỗi cung ứng khẩn cấp trong bão lũ mà còn làm giảm chi phí chế tạo xuống mức tối thiểu.
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ClearWater • Bản Cơ bản <span class="text-slate-500 font-bold text-xl">(Standard)</span></h3>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+                        Thiết kế trọng lực gọn nhẹ, dễ lắp ráp và bỏ gọn trong balo khi đi leo núi, trekking hoặc du lịch xa nguồn nước sạch có độ đục thấp.
                     </p>
-                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-gray-400">Chi phí chuyên dụng:</span>
+
+                    <ul class="mt-6 space-y-3 text-sm text-slate-700 flex-1">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                            <span>Cơ chế <strong>lọc trọng lực từ trên xuống</strong> không cần dùng điện hay pin.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                            <span><strong>Túi PET tái chế</strong> + phễu thu nước + vòi lấy nước sạch ở đáy.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+                            <span><strong>3 tầng lọc phối hợp:</strong> Cát thạch anh, Sỏi thạch anh và Than hoạt tính (gáo dừa &amp; vỏ trấu).</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                        <span class="font-bold text-slate-900 block mb-0.5">Giá dự kiến:</span>
+                        Đang cập nhật (chi phí nguyên liệu DIY cơ bản tham khảo <strong class="text-emerald-700">~14.000 VNĐ</strong>)
+                    </div>
+
+                    <div class="mt-6 grid sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="window.view3DModel('standard')"
+                            class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition cursor-pointer">
+                            Xem mô hình 3D
+                        </button>
+                        <button type="button" onclick="window.selectOrderProduct('ClearWater - Bản Cơ bản (Standard)')"
+                            class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
+                            Chọn đặt bản này
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Thẻ 2: Pro V2 -->
+                <article class="bg-slate-900 text-white rounded-3xl border border-sky-500/40 shadow-2xl p-7 sm:p-8 flex flex-col relative overflow-hidden" data-aos="fade-left">
+                    <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl"></div>
+                    <div class="relative flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 text-xs font-bold">
+                            Bão lũ / Chống kẹt phù sa
+                        </span>
+                        <span class="text-xs font-mono font-bold text-cyan-400 uppercase">Pro V2</span>
+                    </div>
+                    <h3 class="relative text-2xl sm:text-3xl font-extrabold text-white">ClearWater • Pro V2</h3>
+                    <p class="relative text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+                        Kết cấu thủy lực chuyên dụng xử lý nước lũ nhiều phù sa và cặn bùn lơ lửng, hạn chế nghẹt lõi và dễ dàng xả cặn bảo trì tại chỗ.
+                    </p>
+
+                    <ul class="relative mt-6 space-y-3 text-sm text-slate-200 flex-1">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-cyan-400 font-bold mt-0.5">✓</span>
+                            <span>Vỏ <strong>Ø110mm × H250mm</strong>, cơ chế <strong>lọc ngược (Up-flow)</strong> kết hợp cửa nạp tiếp tuyến tạo xoáy ly tâm.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-cyan-400 font-bold mt-0.5">✓</span>
+                            <span><strong>Lưới chắn rác nón</strong>, ống dẫn tâm, <strong>phễu lắng phù sa 45° + van xả cặn đáy (3s)</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-cyan-400 font-bold mt-0.5">✓</span>
+                            <span><strong>3 tầng lọc:</strong> Tầng 1 vải xếp ly nan quạt 28 cánh + lưới cọ xoong; Tầng 2 than hoạt tính gáo dừa/vỏ trấu; Tầng 3 cát thạch anh kẹp 2 lớp vải không dệt.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-cyan-400 font-bold mt-0.5">✓</span>
+                            <span>Hỗ trợ chế độ <strong>rửa ngược lõi (Backwash)</strong> giúp phục hồi khả năng lọc nhanh chóng.</span>
+                        </li>
+                    </ul>
+
+                    <div class="relative mt-6 p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-xs sm:text-sm text-slate-300">
+                        <span class="font-bold text-white block mb-0.5">Giá dự kiến:</span>
+                        Đang cập nhật (cao hơn bản Cơ bản do kết cấu cơ khí nhiều cụm)
+                    </div>
+
+                    <div class="relative mt-6 grid sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="window.view3DModel('prov2')"
+                            class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 border border-white/15 font-bold text-sm transition cursor-pointer">
+                            Xem mô hình 3D
+                        </button>
+                        <button type="button" onclick="window.selectOrderProduct('ClearWater - Pro V2')"
+                            class="py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+                            Chọn đặt bản này
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. SO SÁNH & CHI PHÍ (bg-slate-900) ================= -->
+    <section id="cost-analysis" class="py-20 sm:py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-4xl mx-auto mb-14" data-aos="fade-up">
+                <span class="text-cyan-400 font-bold uppercase tracking-wider text-xs sm:text-sm">Phân Tích Đánh Đổi Kỹ Thuật</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2 mb-4 tracking-tight">
+                    Ưu Điểm Của Bản Này Là <span class="gradient-text">Nhược Điểm Của Bản Kia</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+                    Không có một thiết kế duy nhất tối ưu cho mọi hoàn cảnh. Bảng dưới đây đặt rõ sự đánh đổi giữa độ gọn nhẹ / chi phí và khả năng xử lý nước lũ nhiều phù sa.
+                </p>
+            </div>
+
+            <!-- Bảng so sánh 6 tiêu chí -->
+            <div class="bg-slate-800/80 rounded-3xl border border-slate-700 overflow-hidden shadow-2xl mb-16" data-aos="fade-up">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[660px]">
+                        <thead>
+                            <tr class="bg-slate-950 border-b border-slate-700 text-sm">
+                                <th class="p-4 sm:p-5 font-bold text-slate-300 w-[26%]">Tiêu chí</th>
+                                <th class="p-4 sm:p-5 font-bold text-emerald-400 w-[37%] border-l border-slate-800">Bản Cơ bản (Standard)</th>
+                                <th class="p-4 sm:p-5 font-bold text-sky-400 w-[37%] border-l border-slate-800">Pro V2</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700/80 text-sm">
+                            <tr class="hover:bg-slate-700/40 transition">
+                                <td class="p-4 sm:p-5 font-semibold text-white">1. Chi phí &amp; vật liệu chế tạo</td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-emerald-400 font-semibold">Ưu điểm:</span> Chi phí rất thấp, dễ tận dụng vỏ chai/túi PET và vật liệu dân dụng sẵn có.
+                                </td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-amber-400 font-semibold">Nhược điểm:</span> Đắt hơn do cần nhiều cụm cơ khí (ống dẫn tâm, phễu 45°, van xả, gioăng, lõi xếp ly).
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/40 transition">
+                                <td class="p-4 sm:p-5 font-semibold text-white">2. Trọng lượng &amp; độ gọn nhẹ</td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-emerald-400 font-semibold">Ưu điểm:</span> Gọn nhẹ, thuận tiện nhét balo khi leo núi, trekking, du lịch xa.
+                                </td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-amber-400 font-semibold">Nhược điểm:</span> Cồng kềnh và nặng hơn (vỏ Ø110mm × H250mm), thiên về đặt cố định tại điểm sơ tán/gia đình.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/40 transition">
+                                <td class="p-4 sm:p-5 font-semibold text-white">3. Xử lý nước lũ &amp; chống nghẹt</td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-amber-400 font-semibold">Nhược điểm:</span> Dễ bị bịt mặt tầng cát nếu đổ nước lũ quá đặc phù sa liên tục.
+                                </td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-emerald-400 font-semibold">Ưu điểm:</span> Xoáy ly tâm + phễu lắng 45° + lõi xếp ly 28 cánh giúp tách bùn trước khi lên lõi tinh.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/40 transition">
+                                <td class="p-4 sm:p-5 font-semibold text-white">4. Bảo trì / vệ sinh &amp; xả cặn</td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-amber-400 font-semibold">Nhược điểm:</span> Muốn làm sạch bùn bám phải tháo đổ và rửa lại các lớp vật liệu thủ công.
+                                </td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-emerald-400 font-semibold">Ưu điểm:</span> Xả bùn nhanh qua van đáy (3s) và hỗ trợ rửa ngược lõi (Backwash).
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/40 transition">
+                                <td class="p-4 sm:p-5 font-semibold text-white">5. Kết cấu vỏ &amp; độ phức tạp lắp ráp</td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-emerald-400 font-semibold">Ưu điểm:</span> Cấu trúc đơn giản, ai cũng có thể tự chế và lắp nhanh tại chỗ khi khẩn cấp.
+                                </td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    <span class="text-amber-400 font-semibold">Nhược điểm:</span> Lắp ráp phức tạp hơn, yêu cầu độ kín khít ở các khớp nối và gioăng O-ring.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/40 transition">
+                                <td class="p-4 sm:p-5 font-semibold text-white">6. Tình huống sử dụng tối ưu</td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    Dã ngoại, leo núi, trekking, nguồn nước suối/ao hồ ít bùn cặn.
+                                </td>
+                                <td class="p-4 sm:p-5 text-slate-300 border-l border-slate-700/60">
+                                    Vùng bão lũ, ngập lụt, nguồn nước đục đặc phù sa cần lọc lặp lại nhiều lần.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bảng chi phí tham khảo nguyên liệu DIY cơ bản (giữ nguyên dữ liệu gốc) -->
+            <div class="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-3xl font-extrabold mb-4">Bảng Chi Phí Tham Khảo <span class="text-green-400">Nguyên Liệu DIY Cơ Bản</span></h3>
+                    <p class="text-slate-400 text-sm sm:text-base mb-6 leading-relaxed">
+                        Chuyển đổi từ vật liệu công nghiệp sang vật liệu DIY dân dụng giúp tối ưu bài toán chi phí và chuỗi cung ứng khi cần chế tạo nhanh tại chỗ.
+                    </p>
+                    <div class="bg-slate-800/60 rounded-2xl p-6 border border-slate-700 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400 text-sm sm:text-base">Chi phí chuyên dụng:</span>
                             <span class="text-xl font-bold line-through text-red-400">~ 95.000 VNĐ</span>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-white font-medium">Chi phí thiết kế DIY:</span>
+                        <div class="flex justify-between items-center pt-3 border-t border-slate-700">
+                            <span class="text-white font-medium text-sm sm:text-base">Chi phí thiết kế DIY:</span>
                             <span class="text-3xl font-black text-green-400">~ 14.000 VNĐ</span>
                         </div>
                     </div>
+                    <p class="mt-4 text-xs text-slate-400 italic leading-relaxed">
+                        * Lưu ý: Đây là chi phí ước tính vật liệu DIY cơ bản tham khảo, không phải giá bán của phiên bản Pro V2.
+                    </p>
                 </div>
+
                 <div class="overflow-hidden rounded-2xl border border-slate-700 shadow-2xl bg-slate-800" data-aos="fade-left">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-slate-900 border-b border-slate-700">
-                                    <th class="p-5 font-semibold text-blue-400">Hạng mục</th>
-                                    <th class="p-5 font-semibold text-white">Vật liệu thay thế</th>
-                                    <th class="p-5 font-semibold text-green-400 text-right">Giá DIY</th>
+                                <tr class="bg-slate-950 border-b border-slate-700 text-sm">
+                                    <th class="p-4 sm:p-5 font-semibold text-sky-400">Hạng mục</th>
+                                    <th class="p-4 sm:p-5 font-semibold text-white">Vật liệu thay thế</th>
+                                    <th class="p-4 sm:p-5 font-semibold text-green-400 text-right">Giá DIY</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-700">
+                            <tbody class="divide-y divide-slate-700 text-sm">
                                 <tr class="hover:bg-slate-700/50 transition">
-                                    <td class="p-5 text-gray-300">Lọc cặn thô</td>
-                                    <td class="p-5">Vải không dệt / Khăn ướt</td>
-                                    <td class="p-5 text-right font-mono text-green-400">0 - 1k</td>
+                                    <td class="p-4 sm:p-5 text-slate-300">Lọc cặn thô</td>
+                                    <td class="p-4 sm:p-5">Vải không dệt / Khăn ướt</td>
+                                    <td class="p-4 sm:p-5 text-right font-mono text-green-400">0 - 1k</td>
                                 </tr>
                                 <tr class="hover:bg-slate-700/50 transition">
-                                    <td class="p-5 text-gray-300">Khử mùi</td>
-                                    <td class="p-5">Than củi đập nhỏ</td>
-                                    <td class="p-5 text-right font-mono text-green-400">2 - 3k</td>
+                                    <td class="p-4 sm:p-5 text-slate-300">Khử mùi</td>
+                                    <td class="p-4 sm:p-5">Than củi đập nhỏ</td>
+                                    <td class="p-4 sm:p-5 text-right font-mono text-green-400">2 - 3k</td>
                                 </tr>
                                 <tr class="hover:bg-slate-700/50 transition">
-                                    <td class="p-5 text-gray-300">Lớp đỡ đáy</td>
-                                    <td class="p-5">Cọ xoong / Lưới hoa quả</td>
-                                    <td class="p-5 text-right font-mono text-green-400">3 - 5k</td>
+                                    <td class="p-4 sm:p-5 text-slate-300">Lớp đỡ đáy</td>
+                                    <td class="p-4 sm:p-5">Cọ xoong / Lưới hoa quả</td>
+                                    <td class="p-4 sm:p-5 text-right font-mono text-green-400">3 - 5k</td>
                                 </tr>
                                 <tr class="hover:bg-slate-700/50 transition">
-                                    <td class="p-5 text-gray-300">Vỏ ống</td>
-                                    <td class="p-5">Vỏ chai PET</td>
-                                    <td class="p-5 text-right font-mono text-green-400">2 - 5k</td>
+                                    <td class="p-4 sm:p-5 text-slate-300">Vỏ ống</td>
+                                    <td class="p-4 sm:p-5">Vỏ chai PET</td>
+                                    <td class="p-4 sm:p-5 text-right font-mono text-green-400">2 - 5k</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -429,250 +474,887 @@
         </div>
     </section>
 
-    <!-- Critical Warning Section -->
-    <section class="py-16 bg-amber-50 border-t-4 border-amber-400">
-        <div class="max-w-4xl mx-auto px-6 text-center" data-aos="zoom-in-up">
-            <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+    <!-- ================= 6. TIMELINE HỢP NHẤT (NỘI BỘ + BTC OPC 2026) ================= -->
+    <section id="history" class="py-20 sm:py-24 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10" data-aos="fade-up">
+                <span class="text-indigo-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Hành Trình Hợp Nhất</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-3 tracking-tight">Timeline Nội Bộ &amp; Lịch Trình Chính Thức BTC</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
+                    Gộp chung toàn bộ quá trình triển khai của nhóm và 5 mốc thi đấu chính thức từ BTC • OPC 2026 trên cùng một trục thời gian.
+                </p>
             </div>
-            <h3 class="text-2xl font-bold text-amber-900 mb-4">Khuyến Cáo Dịch Tễ & Khoa Học</h3>
-            <p class="text-amber-800 leading-relaxed">
+
+            <!-- Bộ lọc + nút sửa tên mốc BTC -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <button type="button" data-filter="all" class="tl-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow transition cursor-pointer">
+                    Tất cả (15 mốc)
+                </button>
+                <button type="button" data-filter="internal" class="tl-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+                    Nội bộ nhóm
+                </button>
+                <button type="button" data-filter="btc" class="tl-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer">
+                    Chính thức BTC • OPC 2026
+                </button>
+                <button type="button" id="btnEditBTC" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+                    Sửa tên mốc BTC
+                </button>
+            </div>
+
+            <!-- Form sửa nhanh 5 mốc BTC (lưu localStorage) -->
+            <div id="btcEditor" class="hidden mb-10 bg-indigo-50/70 border border-indigo-200 rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-indigo-950">Chỉnh sửa 5 mốc chính thức BTC • OPC 2026</h3>
+                        <p class="text-xs text-indigo-700/80">Các chỉnh sửa được lưu tự động vào <code>localStorage</code> trên trình duyệt của bạn.</p>
+                    </div>
+                    <button type="button" id="btnResetBTC" class="text-xs font-bold text-indigo-700 hover:underline cursor-pointer">Khôi phục mặc định</button>
+                </div>
+                <div id="btcEditorFields" class="space-y-2.5"></div>
+                <div class="mt-4 flex justify-end gap-2">
+                    <button type="button" id="btnCancelBTC" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">Đóng</button>
+                    <button type="button" id="btnSaveBTC" class="px-5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-xs font-bold text-white shadow cursor-pointer">Lưu thay đổi</button>
+                </div>
+            </div>
+
+            <!-- Trục timeline hợp nhất -->
+            <div class="relative">
+                <div class="timeline-spine absolute left-4 md:left-6 top-0 bottom-0 w-1 rounded-full"></div>
+                <div id="timelineContainer" class="space-y-5 relative"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. THÀNH VIÊN & PHÂN CÔNG NHIỆM VỤ ================= -->
+    <section id="team" class="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
+                <div>
+                    <span class="text-sky-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Đội Ngũ Dự Án</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight">Thành Viên &amp; Phân Công Nhiệm Vụ</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                        Danh sách đầy đủ 6 thành viên nhóm thực hiện dự án ClearWater • OPC 2026.
+                    </p>
+                </div>
+                <div class="inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300/60 self-start">
+                    <button type="button" id="btnTeamCards" class="px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition cursor-pointer">
+                        Dạng thẻ
+                    </button>
+                    <button type="button" id="btnTeamTable" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        Dạng bảng báo cáo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dạng thẻ -->
+            <div id="teamCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Dạng bảng báo cáo -->
+            <div id="teamTableWrap" class="hidden bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs sm:text-sm">
+                                <th class="p-4 font-bold uppercase tracking-wider w-14 text-center">STT</th>
+                                <th class="p-4 font-bold uppercase tracking-wider">Họ và tên</th>
+                                <th class="p-4 font-bold uppercase tracking-wider">MSSV</th>
+                                <th class="p-4 font-bold uppercase tracking-wider">Vai trò</th>
+                                <th class="p-4 font-bold uppercase tracking-wider">Nhiệm vụ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teamTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8. KHẢO SÁT MÔ HÌNH 3D TƯƠNG TÁC (ISOLATED IFRAME SRCDOC) ================= -->
+    <section id="3d-showcase" class="py-20 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10" data-aos="fade-up">
+                <span class="text-sky-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Khảo Sát Cấu Tạo 3D Trực Quan</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-3 tracking-tight">Giải Phẫu Kỹ Thuật <span class="text-sky-600">3D</span></h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
+                    Chọn giữa 2 mô hình bên dưới để xoay 360°, phóng to/thu nhỏ, tách lớp lắp ráp (Exploded View) và quan sát dòng chảy mô phỏng.
+                </p>
+            </div>
+
+            <!-- 2 Tabs chuyển đổi duy nhất -->
+            <div class="flex flex-col sm:flex-row gap-2.5 p-2 rounded-2xl bg-slate-100 border border-slate-200 max-w-2xl mx-auto mb-6">
+                <button type="button" id="tab3DStandard" onclick="window.switch3DTab('standard')"
+                    class="viewer-tab active flex-1 px-4 py-3 rounded-xl text-left transition cursor-pointer">
+                    <span class="block text-sm font-extrabold">Bản Cơ bản (Standard)</span>
+                    <span class="block text-xs opacity-90 mt-0.5">Lọc trọng lực • Túi PET, cát, sỏi, than hoạt tính</span>
+                </button>
+                <button type="button" id="tab3DProV2" onclick="window.switch3DTab('prov2')"
+                    class="viewer-tab flex-1 px-4 py-3 rounded-xl text-left text-slate-700 hover:bg-white transition cursor-pointer">
+                    <span class="block text-sm font-extrabold">Pro V2</span>
+                    <span class="block text-xs opacity-80 mt-0.5">Lọc ngược Up-flow • Xoáy ly tâm &amp; phễu lắng 45°</span>
+                </button>
+            </div>
+
+            <!-- Khung iframe cô lập hoàn toàn CSS/JS/PointerEvent -->
+            <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-slate-900">
+                <iframe id="viewer-frame" title="Mô hình 3D ClearWater" class="w-full h-[640px] sm:h-[680px] border-0 block" sandbox="allow-scripts"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 9. KHUYẾN CÁO DỊCH TỄ & KHOA HỌC ================= -->
+    <section class="py-16 bg-amber-50 border-t-4 border-amber-400">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center" data-aos="zoom-in-up">
+            <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-amber-900 mb-4">Khuyến Cáo Dịch Tễ &amp; Khoa Học</h3>
+            <p class="text-amber-800 leading-relaxed text-sm sm:text-base">
                 Than củi nhóm bếp không có cấu trúc vi xốp (micro-porous) đạt chuẩn như than hoạt tính công nghiệp. Do đó, khả năng loại bỏ kim loại nặng và độc tố hóa học là cực kỳ hạn chế. Thiết bị này là một <b>giải pháp lọc cơ học khẩn cấp</b> xuất sắc trong mùa bão lũ, tuy nhiên, <b>bắt buộc phải đun sôi nước sau khi lọc</b> trước khi đưa vào cơ thể để đảm bảo tiêu diệt vi sinh vật gây bệnh.
             </p>
         </div>
     </section>
 
-    <!-- Order Form Section -->
-    <section id="order" class="py-24 bg-blue-50 relative border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-6">
-            <div class="text-center mb-12" data-aos="fade-up">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm">Sở hữu ngay</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Đặt Hàng ClearWater</h2>
-                <p class="text-slate-500 max-w-2xl mx-auto">Điền thông tin bên dưới, hệ thống sẽ tự động cập nhật và đội ngũ sẽ liên hệ với bạn để xác nhận giao hàng sớm nhất.</p>
+    <!-- ================= 10. FORM ĐẶT HÀNG (KHÔNG CÓ KHỐI ĐỒNG BỘ CỘT GOOGLE SHEETS) ================= -->
+    <section id="order" class="py-20 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-sky-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Đăng Ký Đặt Hàng</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 mb-3 tracking-tight">Đặt Hàng ClearWater</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Chọn phiên bản sản phẩm phù hợp và điền thông tin liên hệ để nhóm ghi nhận đơn hàng của bạn.
+                </p>
             </div>
-            
-            <form id="orderForm" class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-slate-100" data-aos="fade-up" data-aos-delay="100">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Họ và tên *</label>
-                        <input type="text" name="name" required placeholder="Ví dụ: Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Cột trái: Form -->
+                <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <form id="orderForm" class="space-y-5" novalidate>
+                        <!-- Chọn phiên bản -->
+                        <div>
+                            <span class="block text-sm font-bold text-slate-900 mb-2.5">Chọn phiên bản sản phẩm <span class="text-rose-500">*</span></span>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div>
+                                    <input type="radio" id="prodStandard" name="product" value="ClearWater - Bản Cơ bản (Standard)" class="sr-only product-radio" checked>
+                                    <label for="prodStandard" class="block h-full cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-4 transition hover:border-sky-400">
+                                        <span class="block text-sm font-extrabold text-slate-900">ClearWater - Bản Cơ bản</span>
+                                        <span class="block text-xs text-slate-500 mt-1">Leo núi / Trekking / Du lịch</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="prodProV2" name="product" value="ClearWater - Pro V2" class="sr-only product-radio">
+                                    <label for="prodProV2" class="block h-full cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-4 transition hover:border-sky-400">
+                                        <span class="block text-sm font-extrabold text-slate-900">ClearWater - Pro V2</span>
+                                        <span class="block text-xs text-slate-500 mt-1">Bão lũ / Chống nghẹt phù sa</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fName" class="block text-sm font-semibold text-slate-800 mb-1.5">Họ và tên <span class="text-rose-500">*</span></label>
+                                <input id="fName" name="name" type="text" required placeholder="Nhập họ và tên"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20">
+                            </div>
+                            <div>
+                                <label for="fPhone" class="block text-sm font-semibold text-slate-800 mb-1.5">Số điện thoại <span class="text-rose-500">*</span></label>
+                                <input id="fPhone" name="phone" type="tel" required placeholder="VD: 09xxxxxxxx"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="fEmail" class="block text-sm font-semibold text-slate-800 mb-1.5">Email</label>
+                                <input id="fEmail" name="email" type="email" placeholder="tenban@example.com"
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20">
+                            </div>
+                            <div>
+                                <label for="fQuantity" class="block text-sm font-semibold text-slate-800 mb-1.5">Số lượng <span class="text-rose-500">*</span></label>
+                                <input id="fQuantity" name="quantity" type="number" min="1" value="1" required
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-bold focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="fAddress" class="block text-sm font-semibold text-slate-800 mb-1.5">Địa chỉ giao hàng <span class="text-rose-500">*</span></label>
+                            <textarea id="fAddress" name="address" rows="2" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"
+                                class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="fNote" class="block text-sm font-semibold text-slate-800 mb-1.5">Ghi chú</label>
+                            <textarea id="fNote" name="note" rows="2" placeholder="Ghi chú thêm về đơn hàng hoặc thời gian nhận..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" id="submitBtn"
+                            class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-lg shadow-sky-600/25 transition cursor-pointer">
+                            Gửi Đặt Hàng
+                        </button>
+
+                        <div id="orderMessage" class="hidden rounded-xl p-4 text-sm border leading-relaxed"></div>
+                    </form>
+                </div>
+
+                <!-- Cột phải: TÓM TẮT LỰA CHỌN (Không có mục đồng bộ cột Google Sheets) -->
+                <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 space-y-5">
+                    <div class="text-xs font-bold uppercase tracking-widest text-slate-400">TÓM TẮT LỰA CHỌN</div>
+                    <div class="flex items-start justify-between gap-3">
+                        <h3 id="sumTitle" class="text-2xl font-extrabold leading-tight">ClearWater - Bản Cơ bản (Standard)</h3>
+                        <span id="sumBadge" class="shrink-0 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+                            Leo núi / Trekking
+                        </span>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Số điện thoại *</label>
-                        <input type="tel" name="phone" required placeholder="09xx xxx xxx" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                    <p id="sumDesc" class="text-sm text-slate-300 leading-relaxed">
+                        Thiết kế gọn nhẹ, tối ưu bỏ balo cho các chuyến leo núi, trekking, cắm trại với nguồn nước ít phù sa.
+                    </p>
+                    <div class="py-4 border-y border-slate-700/80 flex items-center justify-between text-sm">
+                        <span class="text-slate-400">Số lượng:</span>
+                        <span id="sumQty" class="font-extrabold text-sky-400 text-lg">1 bộ</span>
+                    </div>
+                    <div class="rounded-2xl bg-amber-500/10 border border-amber-400/40 p-4 text-xs sm:text-sm text-amber-200 leading-relaxed">
+                        <strong class="text-amber-300 block mb-1">Lưu ý an toàn nước:</strong>
+                        Đây là thiết bị lọc cơ học/tiền lọc giúp giữ cặn bẩn và giảm đục. Bắt buộc đun sôi hoặc khử khuẩn nước sau khi lọc trước khi sử dụng để uống.
                     </div>
                 </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
-                        <input type="email" name="email" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Số lượng *</label>
-                        <input type="number" name="quantity" min="1" value="1" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-                    </div>
-                </div>
-                
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-slate-700 mb-2">Địa chỉ giao hàng *</label>
-                    <input type="text" name="address" required placeholder="Nhập địa chỉ nhận hàng chi tiết..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-                </div>
-                
-                <div class="mb-8">
-                    <label class="block text-sm font-medium text-slate-700 mb-2">Ghi chú thêm</label>
-                    <textarea name="note" rows="3" placeholder="Ghi chú về thời gian nhận hàng hoặc yêu cầu riêng..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"></textarea>
-                </div>
-                
-                <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-blue-500/30 flex justify-center items-center gap-2">
-                    <span id="btnText">Xác Nhận Đặt Hàng</span>
-                    <svg id="btnIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </button>
-            </form>
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- ================= 11. FOOTER ================= -->
     <footer class="bg-slate-950 py-8 text-center border-t border-slate-800">
         <p class="text-slate-400 font-medium">OPC 2026 - Clearwater</p>
     </footer>
 
+    <!-- AOS JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Init AOS (Hiệu ứng cuộn)
-        AOS.init({ once: true, offset: 100, easing: 'ease-out-cubic' });
+    (function () {
+        'use strict';
 
-        /* =========================================
-           LINK GOOGLE APPS SCRIPT ĐÃ ĐƯỢC ĐIỀN ĐẦY ĐỦ
-           ========================================= */
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhRnDI6IabFomhbo57cQJ3DNqFLoAgd83gVgeRlhf-1JusMAWhF432PJi7WApgkIhP/exec';
+        // Placeholder trống — nhóm tự dán URL Web App Google Apps Script khi triển khai thật
+        const APPS_SCRIPT_URL = "";
 
-        // Xử lý gửi Form Đặt Hàng
-        const form = document.getElementById('orderForm');
-        form.addEventListener('submit', function(e) {
-            e.preventDefault(); 
-            
-            if (!form.checkValidity()) {
-                form.reportValidity(); 
-                return; 
+        /* ---------- 1. AOS FALLBACK ---------- */
+        if (typeof AOS !== 'undefined' && AOS.init) {
+            try {
+                AOS.init({ once: true, offset: 80, duration: 700, easing: 'ease-out-cubic' });
+            } catch (e) {
+                document.body.classList.add('no-aos');
             }
+        } else {
+            document.body.classList.add('no-aos');
+        }
 
-            const formData = new FormData(form);
-            const data = new URLSearchParams(formData); // Đã thêm ép kiểu URLSearchParams
-            const btnText = document.getElementById('btnText');
-            const btnIcon = document.getElementById('btnIcon');
-            const submitBtn = document.getElementById('submitBtn');
-            
-            btnText.innerText = 'Đang xử lý dữ liệu...';
-            btnIcon.style.display = 'none';
-            submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
-            submitBtn.disabled = true; 
+        /* ---------- 2. MOBILE NAVBAR ---------- */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const iconOpen = document.getElementById('iconOpen');
+        const iconClose = document.getElementById('iconClose');
 
-            fetch(GOOGLE_SCRIPT_URL, { 
-                method: 'POST', 
-                body: data // Sử dụng data đã ép kiểu
-            })
-            .then(response => {
-                if (response.ok) {
-                    alert('🎉 Đã đặt hàng thành công! Thông tin đã được chuyển vào hệ thống.');
-                    form.reset(); 
-                } else {
-                    throw new Error('Mạng lỗi hoặc Apps Script từ chối kết nối.');
-                }
-            })
-            .catch(error => {
-                console.error("Chi tiết lỗi:", error);
-                alert('❌ Gửi thông tin thất bại. Vui lòng kiểm tra lại kết nối mạng.');
-            })
-            .finally(() => {
-                btnText.innerText = 'Xác Nhận Đặt Hàng';
-                btnIcon.style.display = 'block';
-                submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
-                submitBtn.disabled = false;
+        function setMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            iconOpen.classList.toggle('hidden', open);
+            iconClose.classList.toggle('hidden', !open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        }
+        mobileMenuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+        document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+        /* ---------- 3. TIMELINE HỢP NHẤT (10 NỘI BỘ + 5 BTC) ---------- */
+        const BTC_KEY = 'clearwater_opc2026_btc_v2';
+        const INTERNAL_ITEMS = [
+            { id: 'i1', type: 'internal', date: 'Giai đoạn nền móng', status: 'Đã hoàn thành', title: 'Mô hình 3D & Thiết kế sơ khai ban đầu', desc: 'Khởi nguồn cấu trúc 3D trực quan đầu tiên: tận dụng vỏ chai/túi PET kết hợp các lớp cát, sỏi, than hoạt tính và phễu thu nước theo nguyên lý trọng lực.' },
+            { id: 'i2', type: 'internal', date: '22/10/2026', status: 'Đã hoàn thành', title: 'Chốt sản phẩm + Định hướng làm việc', desc: 'Thống nhất quy mô dự án, xác định rõ mục tiêu hướng đến giải pháp lọc nước dã chiến giá rẻ cho mùa bão lũ.' },
+            { id: 'i3', type: 'internal', date: '25/10/2026', status: 'Đã hoàn thành', title: 'Bộ nhận diện thương hiệu (Avatar, ảnh bìa, Fanpage)', desc: 'Hoàn thiện Avatar, ảnh bìa và xây dựng trang Fanpage chính thức cho dự án.' },
+            { id: 'i4', type: 'internal', date: '26/10 - 30/10/2026', status: 'Đã hoàn thành', title: 'Sketch cấu trúc sơ lược (tay) + Nguyên liệu', desc: 'Phác thảo cấu trúc thủ công bằng tay và tổng hợp danh sách nguyên liệu làm nên máy lọc nước cầm tay.' },
+            { id: 'i5', type: 'internal', date: '30/11/2026', status: 'Đã hoàn thành', title: 'Hoàn thiện thiết kế điện tử & Poster', desc: 'Số hóa thiết kế máy lọc nước (bản điện tử), thiết kế poster và quay video lấy source tư liệu.' },
+            { id: 'i6', type: 'internal', date: '04/12/2026', status: 'Đã hoàn thành', title: 'Luyện tập vòng khởi động 1 (quay source thực tế)', desc: 'Quay source thực tế quá trình lọc nước của sản phẩm để phục vụ thuyết trình và chấm thi.' },
+            { id: 'i7', type: 'internal', date: '06/12/2026', status: 'Đã hoàn thành', title: 'Sản xuất video ngắn', desc: 'Hoàn thành các video ngắn giới thiệu trực quan tính năng sản phẩm.' },
+            { id: 'i8', type: 'internal', date: '06/12 - 13/12/2026', status: 'Đã hoàn thành', title: 'Hoàn thiện các sản phẩm đầu ra', desc: 'Kiểm tra và đồng bộ toàn bộ tài liệu, mô hình và ấn phẩm truyền thông.' },
+            { id: 'i9', type: 'internal', date: '13/12/2026', status: 'Đã hoàn thành', title: 'Tham gia workshop trưng bày và nhận góp ý chuyên môn', desc: 'Đưa sản phẩm trưng bày, nhận phản hồi và góp ý chuyên môn từ các chuyên gia tại workshop.' },
+            { id: 'i10', type: 'internal', date: '29/12/2026 - 04/01/2027', status: 'Sắp tới', title: 'Nộp thông tin sản phẩm về BTC', desc: 'Hoàn tất hồ sơ vòng thi chính thức và gửi toàn bộ thông tin sản phẩm về Ban Tổ Chức.' }
+        ];
+        const DEFAULT_BTC_ITEMS = [
+            { id: 'b1', type: 'btc', date: '21/12/2026', status: 'Sắp diễn ra', title: 'HOẠT ĐỘNG KHỞI ĐỘNG 1', desc: 'Hội thảo kỹ năng (Làm việc nhóm, Thuyết trình, Quay/Edit video & Thiết kế poster).' },
+            { id: 'b2', type: 'btc', date: '06/01/2027 - 07/01/2027', status: 'Sắp tới', title: 'HOẠT ĐỘNG KHỞI ĐỘNG 2', desc: 'Triển lãm poster dự án cộng đồng & Mở cổng bình chọn.' },
+            { id: 'b3', type: 'btc', date: '16/01/2027', status: 'Sắp tới', title: 'NGÀY HỘI CỘNG ĐỒNG & VÒNG SƠ KHẢO', desc: '' },
+            { id: 'b4', type: 'btc', date: '19/01/2027', status: 'Sắp tới', title: 'TRAINING KỸ THUẬT THUYẾT TRÌNH CHO TOP 10', desc: '' },
+            { id: 'b5', type: 'btc', date: '23/01/2027', status: 'Sắp tới', title: 'VÒNG CHUNG KẾT', desc: '' }
+        ];
+
+        function loadBTC() {
+            try {
+                const raw = localStorage.getItem(BTC_KEY);
+                if (!raw) return DEFAULT_BTC_ITEMS.map(x => ({ ...x }));
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length === 5) return parsed;
+            } catch (e) {}
+            return DEFAULT_BTC_ITEMS.map(x => ({ ...x }));
+        }
+        let btcItems = loadBTC();
+        let tlFilter = 'all';
+
+        // Thứ tự hợp nhất đúng theo thời gian
+        function getOrderedTimeline() {
+            const byId = {};
+            [...INTERNAL_ITEMS, ...btcItems].forEach(it => { byId[it.id] = it; });
+            return ['i1','i2','i3','i4','i5','i6','i7','i8','i9','b1','i10','b2','b3','b4','b5'].map(id => byId[id]);
+        }
+
+        const timelineContainer = document.getElementById('timelineContainer');
+        function renderTimeline() {
+            const list = getOrderedTimeline().filter(it => tlFilter === 'all' || it.type === tlFilter);
+            timelineContainer.innerHTML = list.map(it => {
+                const isBTC = it.type === 'btc';
+                const dotCls = isBTC
+                    ? 'bg-gradient-to-br from-blue-600 to-indigo-600 ring-indigo-200'
+                    : 'bg-emerald-500 ring-emerald-200';
+                const sourceBadge = isBTC
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r from-blue-600 to-indigo-600">BTC • OPC 2026</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-200">Nội bộ</span>';
+                const statusBadge = it.status === 'Đã hoàn thành'
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Đã hoàn thành</span>'
+                    : (it.status === 'Sắp diễn ra'
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Sắp diễn ra</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">Sắp tới</span>');
+                const cardCls = isBTC
+                    ? 'bg-indigo-50/40 border-indigo-200 hover:border-indigo-400'
+                    : 'bg-slate-50 border-slate-200 hover:border-emerald-400';
+
+                return `
+                <div class="relative pl-12 md:pl-16">
+                    <div class="absolute left-4 md:left-6 -translate-x-1/2 top-6 w-4 h-4 rounded-full ${dotCls} ring-4 border-2 border-white shadow"></div>
+                    <div class="rounded-2xl border ${cardCls} p-5 transition hover:shadow-md">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="font-mono text-xs font-bold ${isBTC ? 'text-indigo-700' : 'text-emerald-700'} mr-1">${it.date}</span>
+                            ${sourceBadge}
+                            ${statusBadge}
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${it.title}</h3>
+                        ${it.desc ? `<p class="text-sm text-slate-600 mt-1 leading-relaxed">${it.desc}</p>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        renderTimeline();
+
+        document.querySelectorAll('.tl-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                tlFilter = btn.dataset.filter;
+                document.querySelectorAll('.tl-filter').forEach(b => {
+                    if (b === btn) {
+                        b.className = 'tl-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow transition cursor-pointer';
+                    } else if (b.dataset.filter === 'internal') {
+                        b.className = 'tl-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
+                    } else if (b.dataset.filter === 'btc') {
+                        b.className = 'tl-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer';
+                    } else {
+                        b.className = 'tl-filter px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition cursor-pointer';
+                    }
+                });
+                renderTimeline();
             });
         });
 
-        /* =========================================
-           KỊCH BẢN MÔ HÌNH 3D (THREE.JS)
-           ========================================= */
-        const vc = document.getElementById('viewer-container');
-        const cv = document.getElementById('c'), R = new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-        R.setPixelRatio(Math.min(devicePixelRatio,2));
-        const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40,1,.1,200);
-        S.add(new THREE.AmbientLight(0xffffff,.7));
-        const dl = new THREE.DirectionalLight(0xffffff,.9); dl.position.set(4,9,6); S.add(dl);
-        const parts=[], V=THREE.Vector3;
-        const M=(c,o=1,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1,transparent:o<1,opacity:o,side:THREE.DoubleSide},x));
-        function part(name,fo,dir){const g=new THREE.Group();g.userData={name,fo:new V(...fo),dir:new V(...dir),base:new V()};S.add(g);parts.push(g);return g}
-        function lathe(pts,mat,sz){const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new V(p[0],p[1],0)),56),mat);if(sz)m.scale.z=sz;return m}
-        let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-        function scatter(geo,mat,n,y0,y1,rad,sc){const im=new THREE.InstancedMesh(geo,mat,n),d=new THREE.Object3D();
-        for(let i=0;i<n;i++){const r=rad*Math.sqrt(rnd()),a=rnd()*6.283;d.position.set(r*Math.cos(a),y0+rnd()*(y1-y0),r*Math.sin(a));d.rotation.set(rnd()*6,rnd()*6,rnd()*6);d.scale.setScalar(sc*(.7+rnd()*.6));d.updateMatrix();im.setMatrixAt(i,d.matrix)}return im}
-        
-        const hs=part('Filter column housing',[0,2.9,0],[0,-2.2,0]);
-        hs.add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,3.8,48,1,true),M(0xcfd8e3,.22,{depthWrite:false})).translateY(3.05));
-        hs.add(lathe([[.92,4.83],[1.17,4.83],[1.17,4.95],[.92,4.95],[.92,4.83]],M(0xc9b26b)));
-        hs.add(lathe([[.14,.2],[.8,.5],[1.0,.62],[1.29,.7],[1.29,1.15],[.01,1.15]],M(0xb9bec6)));
-        const sand=part('Quartz sand',[0,4.03,0],[0,4.2,0]);
-        sand.add(new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,1.15,40),M(0xe6d6a0,.6)).translateY(4.025));
-        sand.add(scatter(new THREE.IcosahedronGeometry(1,0),M(0xf2e7bd,1,{side:0}),700,3.5,4.55,.88,.045));
-        const grv=part('Quartz gravel',[0,2.88,0],[0,2.7,0]);
-        grv.add(new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,1.15,40),M(0x8d939b,.45)).translateY(2.875));
-        grv.add(scatter(new THREE.IcosahedronGeometry(1,0),M(0xdfe3e8,1,{side:0}),170,2.4,3.4,.78,.17));
-        const cb=part('Activated carbon (coconut shell & rice husk)',[0,1.75,0],[0,1.2,0]);
-        cb.add(new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,1.1,40),M(0x1b1b1d,.7)).translateY(1.75));
-        cb.add(scatter(new THREE.IcosahedronGeometry(1,0),M(0x34353a,1,{side:0}),500,1.25,2.25,.86,.075));
-        const fn=part('Water collection funnel',[0,5.3,0],[0,6,0]);
-        fn.add(lathe([[.5,4.75],[.5,5.0],[1.5,5.75],[1.5,5.85]],M(0xa8d8ea,0.65)));
-        const bag=part('Recycled clear PET bag',[0,6.7,0],[0,7.6,0]);
-        const bp=[[.22,5.6],[.22,5.75],[.9,6.3],[1.25,7.0],[1.25,7.7],[.95,7.85],[.01,7.9]];
-        bag.add(lathe(bp,M(0xeaf3ff,.25),.6));
-        
-        const water = lathe(bp.map(p=>[p[0]*0.88, p[1]]), new THREE.MeshStandardMaterial({color: 0x5c4033, roughness: 0.1, metalness: 0.0, transparent: true, opacity: 0.95, side: THREE.DoubleSide}), 0.52);
-        water.userData.skip = 1;
-        bag.add(water);
-        
-        bag.add(new THREE.Mesh(new THREE.BoxGeometry(1.8,.12,.3),M(0xdfe6ee)).translateY(7.92));
-        bag.add(new THREE.Mesh(new THREE.TorusGeometry(.18,.03,8,20),M(0x666b73)).translateY(8.15));
-        const sp=part('Water spigot',[0,-.2,0],[1.4,-3.4,0]);
-        sp.add(new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.2,16),M(0x2a6fb0)).translateY(.1));
-        sp.add(new THREE.Mesh(new THREE.BoxGeometry(.34,.26,.3),M(0x2a6fb0)).translateY(-.05));
-        sp.add(new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.3,12),M(0x2a6fb0)).translateY(-.28));
-        const lv=new THREE.Mesh(new THREE.BoxGeometry(.5,.07,.1),M(0xd9482b));lv.position.set(.2,.12,0);sp.add(lv);
-        const gnd=new THREE.GridHelper(40,40,0x4a7fa8,0x4a7fa8);gnd.material.transparent=true;gnd.material.opacity=.2;gnd.position.y=-3.6;S.add(gnd);
-        
-        const pg=new THREE.SphereGeometry(.05,8,8),ds=[];
-        for(let i=0;i<90;i++){const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({color:0x8a6a3c}));m.visible=false;S.add(m);ds.push({m,a:0,x:0,z:0})}
-        const c0=new THREE.Color(0x8a6a3c),c1=new THREE.Color(0x7fd6ff);
-        
-        const INFO={
-        'Recycled clear PET bag':['Acts as the first raw-water container while reusing recycled material.','A thin PET bag is mechanically weak. Better: use a bottle with the base cut off.'],
-        'Water collection funnel':['Collects water flowing from the PET bag and sends it into the column.','Funnel angle and neck diameter must be calculated carefully.'],
-        'Quartz sand':['First fine filtration layer. Holds back small suspended solids, mud and silt.','Very effective at removing sediment, but needs regular backwashing.'],
-        'Quartz gravel':['Mechanically supports layers above, helps spread water evenly.','Gravel size must be graded clearly from small to large along flow.'],
-        'Activated carbon (coconut shell & rice husk)':['Chemical adsorption stage. Adsorbs dissolved organics, smells, and chlorine.','Carbon has a limited life and needs replacing when saturated.'],
-        'Filter column housing':['Rigid tube that holds the three media layers in a stack.','The top flange seats the funnel, the cone gathers filtered water.'],
-        'Water spigot':['Controls output flow so user takes clean water only when needed.','Choose a valve that seals well but needs little pressure to open.']};
-        
-        const $=id=>document.getElementById(id);let on=false,e=0,ee=0,lvl=1,sel=null,cd=13;const ct=new V(0,3.2,0);
-        $('go').onclick=()=>{on=!on;$('go').textContent=on?'Stop filtering':'Start filtering'};
-        $('ex').oninput=ev=>{e=+ev.target.value;$('ev').textContent=Math.round(e*100)+'%'};
-        
-        parts.slice().sort((a,b)=>b.userData.fo.y-a.userData.fo.y).forEach(p=>{const n=p.userData.name,b=document.createElement('button');b.className='pb';b._n=n;b.textContent=n;b.onclick=()=>select(sel===n?null:n);$('pl').appendChild(b)});
-        
-        function select(n){sel=n;
-            parts.forEach(p=>{const hit=!n||p.userData.name===n;p.traverse(x=>{if(x.isMesh){const m=x.material;if(m.userData.o0===undefined){m.userData.o0=m.opacity;m.userData.t0=m.transparent}
-            m.transparent=hit?m.userData.t0:true;m.opacity=hit?m.userData.o0:.1;m.depthWrite=hit&&m.userData.o0>=1;m.emissive.setHex(n&&hit?0x1d3a52:0)}})});
-            [...$('pl').children].forEach(b=>b.classList.toggle('on',b._n===n));
-            ['hw0','hw1','hw2'].forEach(i=>$(i).hidden=!!n);const d=$('det');d.hidden=!n;
-            if(n){const f=INFO[n];d.innerHTML='<h3 class="threed-title">'+n+'</h3><p><span class="k">Function</span><br>'+f[0]+'</p><p><span class="k">Engineering note</span><br>'+f[1]+'</p><button class="pb" id="cl">Show all parts</button>';$('cl').onclick=()=>select(null);
-            e=Math.max(e,.8);$('ex').value=e;$('ev').textContent=Math.round(e*100)+'%';$('info').scrollTop=0}
+        // Bộ sửa tên mốc BTC
+        const btcEditor = document.getElementById('btcEditor');
+        const btcEditorFields = document.getElementById('btcEditorFields');
+        function renderBTCEditor() {
+            btcEditorFields.innerHTML = btcItems.map((m, i) => `
+                <div class="grid sm:grid-cols-12 gap-2.5 bg-white p-3 rounded-xl border border-indigo-100">
+                    <div class="sm:col-span-3 flex items-center font-mono text-xs font-bold text-indigo-700">${m.date}</div>
+                    <input type="text" data-bt="${i}" value="${m.title.replace(/"/g, '&quot;')}" class="sm:col-span-4 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold focus:outline-none focus:border-indigo-500">
+                    <input type="text" data-bd="${i}" value="${m.desc.replace(/"/g, '&quot;')}" placeholder="Mô tả (tùy chọn)" class="sm:col-span-5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-indigo-500">
+                </div>`).join('');
         }
-        
-        const ray=new THREE.Raycaster(),mp=new THREE.Vector2(),tip=$('tip');
-        function pickName(cx,cy){
-            const rect = vc.getBoundingClientRect();
-            mp.set(((cx - rect.left)/vc.clientWidth)*2-1, -((cy - rect.top)/vc.clientHeight)*2+1);
-            ray.setFromCamera(mp,cam);
-            const h=ray.intersectObjects(parts,true).find(i=>!i.object.userData.skip||1);
-            let o=h&&h.object;while(o&&!o.userData.name)o=o.parent;return o&&o.userData.name
+        document.getElementById('btnEditBTC').addEventListener('click', () => {
+            if (btcEditor.classList.contains('hidden')) { renderBTCEditor(); btcEditor.classList.remove('hidden'); }
+            else btcEditor.classList.add('hidden');
+        });
+        document.getElementById('btnCancelBTC').addEventListener('click', () => btcEditor.classList.add('hidden'));
+        document.getElementById('btnSaveBTC').addEventListener('click', () => {
+            btcItems = btcItems.map((m, i) => ({
+                ...m,
+                title: document.querySelector(`[data-bt="${i}"]`).value.trim() || DEFAULT_BTC_ITEMS[i].title,
+                desc: document.querySelector(`[data-bd="${i}"]`).value.trim()
+            }));
+            try { localStorage.setItem(BTC_KEY, JSON.stringify(btcItems)); } catch (e) {}
+            renderTimeline();
+            btcEditor.classList.add('hidden');
+        });
+        document.getElementById('btnResetBTC').addEventListener('click', () => {
+            btcItems = DEFAULT_BTC_ITEMS.map(x => ({ ...x }));
+            try { localStorage.removeItem(BTC_KEY); } catch (e) {}
+            renderBTCEditor();
+            renderTimeline();
+        });
+
+        /* ---------- 4. THÀNH VIÊN & PHÂN CÔNG (6 NGƯỜI) ---------- */
+        const TEAM = [
+            { name: 'Chu Khải Tường', mssv: '2652657', role: 'Nhóm trưởng (Leader)', isLeader: true, isVice: false, initials: 'KT', grad: 'from-blue-900 to-sky-500', task: 'Phát triển ý tưởng, nghiên cứu giá, dựng mô hình 3D và video.' },
+            { name: 'Võ Minh Hiếu', mssv: '2651684', role: 'Nhóm phó', isLeader: false, isVice: true, initials: 'MH', grad: 'from-emerald-600 to-teal-500', task: 'Tổng hợp liên lạc, tìm kiếm sự hỗ trợ từ giáo viên và lên ý tưởng triển khai.' },
+            { name: 'Nguyễn Văn Linh', mssv: '2651738', role: 'Thành viên', isLeader: false, isVice: false, initials: 'VL', grad: 'from-indigo-600 to-sky-500', task: 'Hoàn thiện poster.' },
+            { name: 'Nguyễn Hoàng Thiên Phước', mssv: '2651597', role: 'Thành viên', isLeader: false, isVice: false, initials: 'TP', grad: 'from-sky-600 to-cyan-500', task: 'Đặt tên dự án.' },
+            { name: 'Phạm Nguyên Bảo Minh', mssv: '2651479', role: 'Thành viên', isLeader: false, isVice: false, initials: 'BM', grad: 'from-blue-700 to-indigo-500', task: 'Hỗ trợ hoàn thiện dự án và nghiên cứu vật liệu ban đầu.' },
+            { name: 'Võ Nguyệt Ánh', mssv: '2651958', role: 'Thành viên', isLeader: false, isVice: false, initials: 'NA', grad: 'from-teal-600 to-cyan-500', task: 'Hỗ trợ hoàn thiện dự án và nghiên cứu vật liệu ban đầu.' }
+        ];
+
+        const teamCardsGrid = document.getElementById('teamCardsGrid');
+        const teamTableWrap = document.getElementById('teamTableWrap');
+        const teamTableBody = document.getElementById('teamTableBody');
+
+        teamCardsGrid.innerHTML = TEAM.map(m => {
+            const roleBadge = m.isLeader
+                ? 'bg-sky-600 text-white shadow-sm'
+                : (m.isVice ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200');
+            return `
+            <article class="bg-white rounded-3xl p-6 border ${m.isLeader ? 'border-sky-400 shadow-lg ring-1 ring-sky-400/30' : 'border-slate-200 shadow-sm'} hover:shadow-xl transition flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${m.grad} text-white font-extrabold text-lg flex items-center justify-center shadow-md shrink-0">
+                        ${m.initials}
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold ${roleBadge}">${m.role}</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${m.name}</h3>
+                <div class="font-mono text-xs font-semibold text-sky-700 mt-1">MSSV: ${m.mssv}</div>
+                <p class="mt-4 pt-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed flex-1">
+                    <strong class="text-slate-800">Nhiệm vụ:</strong> ${m.task}
+                </p>
+            </article>`;
+        }).join('');
+
+        teamTableBody.innerHTML = TEAM.map((m, idx) => `
+            <tr class="hover:bg-sky-50/50 transition">
+                <td class="p-4 text-center font-mono font-bold text-slate-500">${idx + 1}</td>
+                <td class="p-4 font-bold text-slate-900">${m.name}</td>
+                <td class="p-4 font-mono text-xs font-semibold text-sky-700">${m.mssv}</td>
+                <td class="p-4">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${m.isLeader ? 'bg-sky-600 text-white' : (m.isVice ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700')}">${m.role}</span>
+                </td>
+                <td class="p-4 text-slate-600">${m.task}</td>
+            </tr>`).join('');
+
+        const btnTeamCards = document.getElementById('btnTeamCards');
+        const btnTeamTable = document.getElementById('btnTeamTable');
+        btnTeamCards.addEventListener('click', () => {
+            teamCardsGrid.classList.remove('hidden');
+            teamTableWrap.classList.add('hidden');
+            btnTeamCards.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+            btnTeamTable.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        });
+        btnTeamTable.addEventListener('click', () => {
+            teamCardsGrid.classList.add('hidden');
+            teamTableWrap.classList.remove('hidden');
+            btnTeamTable.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+            btnTeamCards.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        });
+
+        /* ---------- 5. MÔ HÌNH 3D CÔ LẬP TRONG IFRAME SRCDOC ---------- */
+        const STANDARD_SRCDOC = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#f1f5f9;font-family:system-ui,-apple-system,sans-serif;color:#1e293b}
+#c{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}
+.panel{position:absolute;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;font-size:13px;box-shadow:0 8px 24px rgba(15,23,42,0.08)}
+#ctl{left:12px;top:12px;width:248px;max-height:calc(100vh - 24px);overflow:auto}
+#info{right:12px;top:12px;width:300px;max-height:calc(100vh - 24px);overflow:auto}
+h3{margin:0 0 6px;font-size:14px;color:#0f172a}
+label{display:block;font-size:11px;color:#64748b;margin-top:8px;font-weight:600}
+input[type=range]{width:100%;accent-color:#0284c7}
+button.main{margin-top:10px;width:100%;padding:9px;border:0;border-radius:10px;background:#0284c7;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+button.pb{background:#fff;color:#1e293b;border:1px solid #cbd5e1;margin-top:4px;padding:6px 8px;border-radius:8px;text-align:left;font-size:12px;font-weight:500;width:100%;cursor:pointer}
+button.pb.on{border-color:#0284c7;background:#e0f2fe;color:#0369a1;font-weight:700}
+.k{color:#0284c7;font-weight:700;font-size:11px;text-transform:uppercase}
+#ro{margin-top:8px;font-size:11px;color:#475569;font-weight:600}
+@media(max-width:700px){#ctl{width:190px;max-height:48vh}#info{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-height:36vh}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="panel" id="ctl">
+  <h3>Bản Cơ bản (Standard)</h3>
+  <label>Tách lớp (Explode): <span id="ev">0%</span></label>
+  <input id="ex" type="range" min="0" max="1" step="0.01" value="0">
+  <button id="go" class="main">Bắt đầu lọc</button>
+  <label>Bộ phận (từ trên xuống):</label>
+  <div id="pl"></div>
+  <div id="ro">Trạng thái: Đang chờ</div>
+  <div style="font-size:11px;color:#64748b;margin-top:6px">Kéo để xoay 360°, cuộn để thu phóng. Dòng chảy hiển thị khi tách lớp ở 0%.</div>
+</div>
+<div class="panel" id="info">
+  <div id="det" hidden></div>
+  <div id="hw">
+    <h3>Nguyên lý hoạt động</h3>
+    <ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.55">
+      <li>Nước thô chứa trong <b>túi PET tái chế</b> chảy xuống theo trọng lực.</li>
+      <li><b>Phễu thu nước</b> gom và định hướng đều vào thân cột lọc.</li>
+      <li><b>Cát thạch anh</b> giữ cặn mịn, bùn đất lơ lửng.</li>
+      <li><b>Sỏi thạch anh</b> nâng đỡ các tầng trên và phân phối dòng chảy.</li>
+      <li><b>Than hoạt tính</b> (gáo dừa &amp; vỏ trấu) hỗ trợ khử mùi, màu.</li>
+      <li><b>Vòi lấy nước</b> mở/đóng lấy nước sau lọc.</li>
+    </ol>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const S=new THREE.Scene();S.background=new THREE.Color(0xf1f5f9);
+const cam=new THREE.PerspectiveCamera(40,1,.1,200);
+S.add(new THREE.AmbientLight(0xffffff,.75));
+const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,9,6);S.add(dl);
+const parts=[],V=THREE.Vector3;
+const M=(c,o=1,x={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.08,transparent:o<1,opacity:o,side:THREE.DoubleSide},x));
+function part(name,fo,dir){const g=new THREE.Group();g.userData={name,fo:new V(...fo),dir:new V(...dir)};S.add(g);parts.push(g);return g}
+function lathe(pts,mat,sz){const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new V(p[0],p[1],0)),48),mat);if(sz)m.scale.z=sz;return m}
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+function scatter(geo,mat,n,y0,y1,rad,sc){const im=new THREE.InstancedMesh(geo,mat,n),d=new THREE.Object3D();for(let i=0;i<n;i++){const r=rad*Math.sqrt(rnd()),a=rnd()*6.283;d.position.set(r*Math.cos(a),y0+rnd()*(y1-y0),r*Math.sin(a));d.rotation.set(rnd()*6,rnd()*6,rnd()*6);d.scale.setScalar(sc*(.7+rnd()*.6));d.updateMatrix();im.setMatrixAt(i,d.matrix)}return im}
+const hs=part('Thân ống cột lọc',[0,2.9,0],[0,-2.0,0]);
+hs.add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,3.8,44,1,true),M(0xcbd5e1,.26,{depthWrite:false})).translateY(3.05));
+hs.add(lathe([[.92,4.83],[1.16,4.83],[1.16,4.95],[.92,4.95],[.92,4.83]],M(0xca8a04)));
+hs.add(lathe([[.14,.2],[.8,.5],[1.0,.62],[1.29,.7],[1.29,1.15],[.01,1.15]],M(0x94a3b8)));
+const sand=part('Cát thạch anh',[0,4.03,0],[0,3.8,0]);
+sand.add(new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,1.15,36),M(0xe6d6a0,.65)).translateY(4.025));
+sand.add(scatter(new THREE.IcosahedronGeometry(1,0),M(0xfef3c7,1,{side:0}),550,3.5,4.55,.88,.045));
+const grv=part('Sỏi thạch anh',[0,2.88,0],[0,2.3,0]);
+grv.add(new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,1.15,36),M(0x94a3b8,.48)).translateY(2.875));
+grv.add(scatter(new THREE.IcosahedronGeometry(1,0),M(0xe2e8f0,1,{side:0}),150,2.4,3.4,.78,.16));
+const cb=part('Than hoạt tính (gáo dừa & vỏ trấu)',[0,1.75,0],[0,1.0,0]);
+cb.add(new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,1.1,36),M(0x1e293b,.75)).translateY(1.75));
+cb.add(scatter(new THREE.IcosahedronGeometry(1,0),M(0x334155,1,{side:0}),420,1.25,2.25,.86,.075));
+const fn=part('Phễu thu nước',[0,5.3,0],[0,5.6,0]);
+fn.add(lathe([[.5,4.75],[.5,5.0],[1.5,5.75],[1.5,5.85]],M(0x7dd3fc,.68)));
+const bag=part('Túi PET tái chế',[0,6.7,0],[0,7.2,0]);
+const bp=[[.22,5.6],[.22,5.75],[.9,6.3],[1.25,7.0],[1.25,7.7],[.95,7.85],[.01,7.9]];
+bag.add(lathe(bp,M(0xe0f2fe,.28),.6));
+const water=lathe(bp.map(p=>[p[0]*.88,p[1]]),new THREE.MeshStandardMaterial({color:0x785028,roughness:.15,transparent:true,opacity:.9,side:THREE.DoubleSide}),.52);
+bag.add(water);
+bag.add(new THREE.Mesh(new THREE.BoxGeometry(1.8,.12,.3),M(0xcbd5e1)).translateY(7.92));
+bag.add(new THREE.Mesh(new THREE.TorusGeometry(.18,.03,8,20),M(0x475569)).translateY(8.15));
+const sp=part('Vòi nước',[0,-.2,0],[1.3,-3.2,0]);
+sp.add(new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.2,16),M(0x0284c7)).translateY(.1));
+sp.add(new THREE.Mesh(new THREE.BoxGeometry(.34,.26,.3),M(0x0284c7)).translateY(-.05));
+sp.add(new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.3,12),M(0x0284c7)).translateY(-.28));
+const lv=new THREE.Mesh(new THREE.BoxGeometry(.5,.07,.1),M(0xef4444));lv.position.set(.2,.12,0);sp.add(lv);
+const gnd=new THREE.GridHelper(32,32,0x94a3b8,0x94a3b8);gnd.material.transparent=true;gnd.material.opacity=.22;gnd.position.y=-3.2;S.add(gnd);
+const pg=new THREE.SphereGeometry(.055,8,8),ds=[];
+for(let i=0;i<80;i++){const m=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({color:0x8a6a3c}));m.visible=false;S.add(m);ds.push({m,a:0,x:0,z:0})}
+const c0=new THREE.Color(0x8a6a3c),c1=new THREE.Color(0x38bdf8);
+const INFO={
+'Túi PET tái chế':['Chứa nước thô đầu vào bằng vật liệu PET tái chế gọn nhẹ, dễ quan sát mực nước và độ đục.','Túi PET mỏng dễ rách nếu treo nặng hoặc chịu áp lực lâu; cần khung đỡ cứng hoặc chai cắt đáy khi dùng thực địa.'],
+'Phễu thu nước':['Thu gom nước từ túi PET và dẫn thẳng vào cột lọc bên dưới, hạn chế tràn ra ngoài.','Góc nghiêng và đường kính cổ phễu cần hợp lý để không gây nghẽn dòng hoặc xói lớp cát mặt.'],
+'Cát thạch anh':['Tầng lọc cơ học hạt mịn đầu tiên, giữ lại cặn bẩn, bùn đất và rong rêu kích thước nhỏ.','Nếu nước lũ quá đặc phù sa, bề mặt cát sẽ nhanh bị bịt kín nên cần tiền lọc hoặc rửa thường xuyên.'],
+'Sỏi thạch anh':['Nâng đỡ các tầng vật liệu phía trên và phân phối dòng nước chảy đều qua tiết diện cột lọc.','Nên phân cấp kích cỡ sỏi rõ ràng để tránh hiện tượng nước chảy tắt theo một khe hở.'],
+'Than hoạt tính (gáo dừa & vỏ trấu)':['Hấp phụ hóa học, hỗ trợ khử mùi, màu, clo dư và chất hữu cơ hòa tan trong nước.','Than hoạt tính có giới hạn bão hòa theo thời gian sử dụng nên cần theo dõi và thay định kỳ.'],
+'Thân ống cột lọc':['Ống trụ giữ cố định 3 tầng vật liệu lọc theo đúng thứ tự và hướng dòng chảy xuống vòi ra.','Cần thêm lưới đỡ đáy phía trên phễu để vật liệu lọc không bị trôi ra theo nước.'],
+'Vòi nước':['Kiểm soát đóng/mở dòng nước sau lọc để lấy nước theo nhu cầu.','Với áp lực trọng lực thấp, nên dùng van nhẹ dễ mở và đảm bảo kín khít chống rò rỉ.']};
+const $=id=>document.getElementById(id);let on=false,e=0,ee=0,lvl=1,sel=null,cd=13;const ct=new V(0,3.2,0);
+$('go').onclick=()=>{on=!on;$('go').textContent=on?'Dừng lọc':'Bắt đầu lọc'};
+$('ex').oninput=ev=>{e=+ev.target.value;$('ev').textContent=Math.round(e*100)+'%'};
+parts.slice().sort((a,b)=>b.userData.fo.y-a.userData.fo.y).forEach(p=>{const n=p.userData.name,b=document.createElement('button');b.className='pb';b._n=n;b.textContent=n;b.onclick=()=>select(sel===n?null:n);$('pl').appendChild(b)});
+function select(n){sel=n;parts.forEach(p=>{const hit=!n||p.userData.name===n;p.traverse(x=>{if(x.isMesh){const m=x.material;if(m.userData.o0===undefined){m.userData.o0=m.opacity;m.userData.t0=m.transparent}m.transparent=hit?m.userData.t0:true;m.opacity=hit?m.userData.o0:.1;m.depthWrite=hit&&m.userData.o0>=1;if(m.emissive)m.emissive.setHex(n&&hit?0x0369a1:0)}})});
+[...$('pl').children].forEach(b=>b.classList.toggle('on',b._n===n));$('hw').hidden=!!n;const d=$('det');d.hidden=!n;
+if(n){const f=INFO[n];d.innerHTML='<h3>'+n+'</h3><p style="margin:6px 0;font-size:12px"><span class="k">Chức năng</span><br>'+f[0]+'</p><p style="margin:6px 0;font-size:12px"><span class="k">Lưu ý kỹ thuật</span><br>'+f[1]+'</p><button class="pb" id="cl">Hiện toàn bộ</button>';$('cl').onclick=()=>select(null);e=Math.max(e,.75);$('ex').value=e;$('ev').textContent=Math.round(e*100)+'%'}}
+let az=.7,el=.25,dist=13,drag=0,lx=0,ly=0;
+cv.onpointerdown=ev=>{drag=1;lx=ev.clientX;ly=ev.clientY;cv.setPointerCapture(ev.pointerId);cv.style.cursor='grabbing'};
+cv.onpointerup=()=>{drag=0;cv.style.cursor='grab'};
+cv.onpointermove=ev=>{if(!drag)return;az-=(ev.clientX-lx)*.008;el=Math.min(1.35,Math.max(-.25,el+(ev.clientY-ly)*.006));lx=ev.clientX;ly=ev.clientY};
+cv.onwheel=ev=>{ev.preventDefault();dist=Math.min(24,Math.max(5,dist+ev.deltaY*.01))};
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let t0=performance.now();
+(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-t0)/1000);t0=t;
+ee+=(e-ee)*Math.min(1,dt*6);parts.forEach(p=>p.position.copy(p.userData.dir).multiplyScalar(ee));
+lv.rotation.z=on?-1.2:0;if(on&&ee<.05){lvl-=dt*.015;if(lvl<.2)lvl=1}
+water.scale.y=lvl;water.position.y=5.6*(1-lvl);
+ds.forEach(d=>{if(!d.a&&on&&ee<.05&&Math.random()<dt*8){d.a=1;d.x=(Math.random()-.5)*.25;d.z=(Math.random()-.5)*.25;d.m.position.set(d.x,5.6,d.z);d.m.visible=true}
+if(d.a){const y=d.m.position.y,inL=y>1.2&&y<4.6,v=inL?.78:(y>4.6?1.8:3);d.m.position.y-=v*dt;
+if(y<4.6&&y>1.2){d.m.position.x=d.x*3*(1+Math.sin(y*9)*.3);d.m.position.z=d.z*3}else if(y<=1.2){d.m.position.x*=1-dt*4;d.m.position.z*=1-dt*4}
+d.m.material.color.lerpColors(c0,c1,Math.min(1,Math.max(0,(5.6-y)/4.4)));if(y<-3){d.a=0;d.m.visible=false}}});
+$('ro').textContent=on?(ee<.05?'Đang lọc • Mực nước túi '+Math.round(lvl*100)+'%':'Đóng thanh tách lớp để xem dòng chảy'):'Trạng thái: Đang chờ';
+let gx=0,gy=3.2+ee*2.2,gz=0,gd=dist;if(sel){const p=parts.find(q=>q.userData.name===sel);gx=p.position.x+p.userData.fo.x;gy=p.position.y+p.userData.fo.y;gz=p.position.z+p.userData.fo.z;gd=Math.max(5,dist*.5)}
+const k=Math.min(1,dt*5);ct.x+=(gx-ct.x)*k;ct.y+=(gy-ct.y)*k;ct.z+=(gz-ct.z)*k;cd+=(gd-cd)*k;
+cam.position.set(ct.x+cd*Math.cos(el)*Math.sin(az),ct.y+cd*Math.sin(el),ct.z+cd*Math.cos(el)*Math.cos(az));cam.lookAt(ct);
+R.render(S,cam)})(t0);
+<\/script></body></html>`;
+
+        const PROV2_SRCDOC = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"><\/script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>
+<style>
+body{margin:0;overflow:hidden;background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;user-select:none}
+.glass{background:rgba(15,23,42,.84);backdrop-filter:blur(12px);border:1px solid rgba(51,65,85,.85)}
+.ann{position:absolute;background:rgba(15,23,42,.9);border:1px solid rgba(56,189,248,.5);color:#e2e8f0;padding:3px 7px;border-radius:6px;font-size:10px;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;z-index:10}
+input[type=range]{accent-color:#38bdf8}
+</style>
+</head>
+<body class="w-screen h-screen relative">
+<div id="cc" class="w-full h-full absolute inset-0"></div>
+<div id="ac" class="w-full h-full absolute inset-0 pointer-events-none overflow-hidden"></div>
+<div class="absolute top-3 left-3 z-20 max-w-xs glass rounded-xl p-3">
+  <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Pro V2 • Ø110mm × H250mm</div>
+  <div class="text-sm font-bold text-white">Lọc Ngược Chống Kẹt Phù Sa</div>
+  <div class="text-[10px] text-slate-400 mt-0.5">Tách ly tâm + Phễu lắng 45° + Van xả đáy</div>
+</div>
+<aside class="fixed top-3 right-3 z-20 w-72 max-h-[calc(100vh-1.5rem)] overflow-y-auto glass rounded-2xl p-3.5 space-y-3 text-xs">
+  <div class="flex items-center justify-between">
+    <span class="font-bold text-slate-300 uppercase text-[10px]">Chế độ vận hành</span>
+    <span id="badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">ĐANG LỌC</span>
+  </div>
+  <div class="grid grid-cols-2 gap-1.5">
+    <button id="bFilter" class="col-span-2 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 font-bold text-white">Chạy Lọc Nước Lũ (Up-flow)</button>
+    <button id="bFlush" class="py-2 rounded-lg bg-rose-600/85 hover:bg-rose-500 font-semibold text-white">Xả Cặn Đáy (3s)</button>
+    <button id="bBack" class="py-2 rounded-lg bg-amber-600/85 hover:bg-amber-500 font-semibold text-white">Rửa Ngược Lõi</button>
+    <button id="bPause" class="col-span-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Tạm Dừng</button>
+  </div>
+  <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800 space-y-2">
+    <div class="flex justify-between text-[11px]"><span class="text-slate-400">Phù sa phễu đáy:</span><span id="sTxt" class="font-bold text-amber-400">15%</span></div>
+    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div id="sBar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400" style="width:15%"></div></div>
+    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+      <div><div class="text-[9px] text-slate-400 uppercase">Đầu vào</div><div class="font-bold text-amber-400">480 NTU</div></div>
+      <div><div class="text-[9px] text-slate-400 uppercase">Đầu ra</div><div id="oNtu" class="font-bold text-emerald-400">12 NTU</div></div>
+    </div>
+    <div class="text-[9px] text-slate-400 italic">Thông số NTU là mô phỏng minh họa.</div>
+  </div>
+  <div>
+    <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">Tách rời Module (Exploded View)</span><span id="eVal" class="text-sky-400 font-bold">0%</span></div>
+    <input id="eSli" type="range" min="0" max="100" value="0" class="w-full">
+  </div>
+  <div class="grid grid-cols-2 gap-1.5">
+    <button id="bCut" class="py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-semibold">Mặt Cắt: BẬT</button>
+    <button id="bAnn" class="py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-semibold">Chú Thích 3D: BẬT</button>
+  </div>
+</aside>
+<script>
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0f172a);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(6.4,2.1,8.6);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.localClippingEnabled=true;
+document.getElementById('cc').appendChild(renderer.domElement);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.1,0);
+scene.add(new THREE.AmbientLight(0xffffff,.7));
+const d1=new THREE.DirectionalLight(0xffffff,.9);d1.position.set(8,12,10);scene.add(d1);
+const d2=new THREE.DirectionalLight(0x38bdf8,.45);d2.position.set(-8,4,-8);scene.add(d2);
+const grid=new THREE.GridHelper(16,32,0x1e293b,0x1e293b);grid.position.y=-4.5;scene.add(grid);
+const clipPlane=new THREE.Plane(new THREE.Vector3(0,0,-1),0.05);let isCut=true;
+const clips=()=>isCut?[clipPlane]:[];
+const shellM=new THREE.MeshPhysicalMaterial({color:0xbae6fd,transparent:true,opacity:.26,roughness:.15,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:clips()});
+const darkM=new THREE.MeshStandardMaterial({color:0x1e293b,roughness:.45,side:THREE.DoubleSide,clippingPlanes:clips()});
+const oRingM=new THREE.MeshStandardMaterial({color:0x090d16,roughness:.85});
+const grp=new THREE.Group();scene.add(grp);
+const R=1.65,RI=1.52,RP=.28;
+const mods={top:new THREE.Group(),c3:new THREE.Group(),c2:new THREE.Group(),c1:new THREE.Group(),bot:new THREE.Group()};
+Object.values(mods).forEach(m=>grp.add(m));
+function tex(b,c1,c2){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=b;x.fillRect(0,0,128,128);for(let i=0;i<1100;i++){x.fillStyle=Math.random()>.5?c1:c2;x.fillRect(Math.random()*128,Math.random()*128,2.5,2.5)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2);return t}
+function ring(ro,ri,h,mat,y){const s=new THREE.Shape();s.absarc(0,0,ro,0,Math.PI*2,false);const hole=new THREE.Path();hole.absarc(0,0,ri,0,Math.PI*2,true);s.holes.push(hole);const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:40});g.rotateX(Math.PI/2);const m=new THREE.Mesh(g,mat);m.position.y=y+h/2;return m}
+// Top + Inlet + Cone + Central Pipe
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(R+.12,R+.12,.38,44),darkM);cap.position.y=3.25;mods.top.add(cap);
+const sw=new THREE.Mesh(new THREE.CylinderGeometry(R,R,.9,44,1,true),shellM);sw.position.y=2.62;mods.top.add(sw);
+const inP=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,1.3,20),new THREE.MeshStandardMaterial({color:0x0284c7,clippingPlanes:clips()}));inP.rotation.z=Math.PI/2;inP.position.set(-1.85,2.7,.75);mods.top.add(inP);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(.65,.55,22,1,true),new THREE.MeshStandardMaterial({color:0x94a3b8,wireframe:true,side:THREE.DoubleSide,clippingPlanes:clips()}));cone.rotation.x=Math.PI;cone.position.y=2.55;mods.top.add(cone);
+const pipe=new THREE.Mesh(new THREE.CylinderGeometry(RP,RP,5.45,28,1,true),new THREE.MeshPhysicalMaterial({color:0x38bdf8,transparent:true,opacity:.45,side:THREE.DoubleSide,clippingPlanes:clips()}));pipe.position.y=-.35;mods.top.add(pipe);
+// C3 Sand + 2 non-woven fabrics + outlet
+const c3w=new THREE.Mesh(new THREE.CylinderGeometry(R,R,1.35,44,1,true),shellM);c3w.position.y=1.5;mods.c3.add(c3w);
+const or3=new THREE.Mesh(new THREE.TorusGeometry(R+.02,.055,14,44),oRingM);or3.rotation.x=Math.PI/2;or3.position.y=.82;mods.c3.add(or3);
+const outP=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,1.2,20),new THREE.MeshStandardMaterial({color:0x10b981,clippingPlanes:clips()}));outP.rotation.z=Math.PI/2;outP.position.set(1.95,1.88,0);mods.c3.add(outP);
+mods.c3.add(ring(RI-.04,RP+.04,.85,new THREE.MeshStandardMaterial({map:tex('#d4a359','#fef08a','#92400e'),clippingPlanes:clips()}),1.38));
+const fabM=new THREE.MeshStandardMaterial({color:0xe2e8f0,clippingPlanes:clips()});
+mods.c3.add(ring(RI-.02,RP+.02,.08,fabM,1.85));mods.c3.add(ring(RI-.02,RP+.02,.08,fabM,.92));
+// C2 Carbon + mesh bag
+const c2w=new THREE.Mesh(new THREE.CylinderGeometry(R,R,1.45,44,1,true),shellM);c2w.position.y=.1;mods.c2.add(c2w);
+const or2=new THREE.Mesh(new THREE.TorusGeometry(R+.02,.055,14,44),oRingM);or2.rotation.x=Math.PI/2;or2.position.y=-.62;mods.c2.add(or2);
+mods.c2.add(ring(RI-.04,RP+.04,1.15,new THREE.MeshStandardMaterial({map:tex('#1e293b','#090d16','#475569'),clippingPlanes:clips()}),.1));
+mods.c2.add(ring(RI-.02,RP+.02,1.2,new THREE.MeshStandardMaterial({color:0x38bdf8,wireframe:true,transparent:true,opacity:.35,clippingPlanes:clips()}),.1));
+// C1 Pleated 28 + scrubber
+const c1w=new THREE.Mesh(new THREE.CylinderGeometry(R,R,1.45,44,1,true),shellM);c1w.position.y=-1.35;mods.c1.add(c1w);
+const or1=new THREE.Mesh(new THREE.TorusGeometry(R+.02,.055,14,44),oRingM);or1.rotation.x=Math.PI/2;or1.position.y=-2.07;mods.c1.add(or1);
+const ps=new THREE.Shape();for(let i=0;i<=56;i++){const a=(i/56)*Math.PI*2,r=i%2===0?RI-.05:RP+.14;if(i===0)ps.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ps.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
+const ph=new THREE.Path();ph.absarc(0,0,RP+.04,0,Math.PI*2,true);ps.holes.push(ph);
+const pg2=new THREE.ExtrudeGeometry(ps,{depth:1.05,bevelEnabled:false});pg2.rotateX(Math.PI/2);
+const pm=new THREE.Mesh(pg2,new THREE.MeshStandardMaterial({color:0xcbd5e1,side:THREE.DoubleSide,clippingPlanes:clips()}));pm.position.y=-.73;mods.c1.add(pm);
+mods.c1.add(ring(RI-.03,RP+.03,.22,new THREE.MeshStandardMaterial({color:0x22c55e,wireframe:true,clippingPlanes:clips()}),-1.89));
+// Bottom funnel 45 + sludge + red valve
+const fw=new THREE.Mesh(new THREE.CylinderGeometry(R,.35,1.45,44,1,true),shellM);fw.position.y=-2.8;mods.bot.add(fw);
+const sludge=new THREE.Mesh(new THREE.CylinderGeometry(.95,.32,.65,32),new THREE.MeshStandardMaterial({map:tex('#78350f','#451a03','#92400e'),clippingPlanes:clips()}));sludge.position.y=-3.18;mods.bot.add(sludge);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.45,28),darkM);neck.position.y=-3.72;mods.bot.add(neck);
+const valve=new THREE.Group();valve.position.set(0,-3.72,0);
+const vl=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,.85),new THREE.MeshStandardMaterial({color:0xef4444}));vl.position.set(.45,0,.35);valve.add(vl);
+const vp=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.9,14),new THREE.MeshStandardMaterial({color:0xdc2626}));vp.rotation.z=Math.PI/2;valve.add(vp);
+mods.bot.add(valve);
+// Particles
+const PC=360,pts=[],im=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,7,7),new THREE.MeshBasicMaterial({color:0xffffff}),PC);
+grp.add(im);const dm=new THREE.Object3D();
+const cW=new THREE.Color(0x0ea5e9),cS=new THREE.Color(0x92400e),cY=new THREE.Color(0xfacc15),cC=new THREE.Color(0x38bdf8);
+for(let i=0;i<PC;i++){const r=Math.random();pts.push({type:r<.38?'silt':(r<.62?'yel':'w'),st:'in',pos:new THREE.Vector3(-2.4+Math.random()*1.2,2.7,.75),a:Math.random()*6.28,rad:.5+Math.random()*.9,sp:.8+Math.random()*.4})}
+const rst=p=>{p.st='in';p.pos.set(-2.4-Math.random()*.4,2.7+(Math.random()-.5)*.2,.75);p.a=Math.PI*.8;p.rad=.85+Math.random()*.5};
+let mode='filter',sLvl=.15,fTim=0,tEx=0,cEx=0,showAnn=true;
+const anns=[
+{t:'Cửa nạp tiếp tuyến',m:mods.top,o:new THREE.Vector3(-1.8,2.7,.75)},
+{t:'Lưới chắn rác nón',m:mods.top,o:new THREE.Vector3(.4,2.6,0)},
+{t:'Ống dẫn tâm',m:mods.top,o:new THREE.Vector3(0,.5,0)},
+{t:'Tầng 3: Cát thạch anh',m:mods.c3,o:new THREE.Vector3(-1.6,1.5,0)},
+{t:'Tầng 2: Than hoạt tính',m:mods.c2,o:new THREE.Vector3(1.6,.1,0)},
+{t:'Tầng 1: Vải xếp ly 28 cánh',m:mods.c1,o:new THREE.Vector3(-1.6,-1.35,0)},
+{t:'Phễu lắng 45° + Van xả',m:mods.bot,o:new THREE.Vector3(1.1,-3.1,0)}];
+const ac=document.getElementById('ac');
+anns.forEach(a=>{const el=document.createElement('div');el.className='ann';el.textContent=a.t;ac.appendChild(el);a.el=el});
+const setMode=m=>{mode=m;const b=document.getElementById('badge');
+if(m==='filter'){b.textContent='ĐANG LỌC';valve.rotation.y=0}
+else if(m==='flush'){b.textContent='XẢ CẶN...';fTim=3;valve.rotation.y=Math.PI/2}
+else if(m==='back'){b.textContent='RỬA NGƯỢC';valve.rotation.y=Math.PI/2}
+else{b.textContent='TẠM DỪNG'}};
+document.getElementById('bFilter').onclick=()=>setMode('filter');
+document.getElementById('bFlush').onclick=()=>setMode('flush');
+document.getElementById('bBack').onclick=()=>setMode('back');
+document.getElementById('bPause').onclick=()=>setMode('pause');
+document.getElementById('eSli').oninput=e=>{tEx=e.target.value/100;document.getElementById('eVal').textContent=e.target.value+'%'};
+document.getElementById('bCut').onclick=e=>{isCut=!isCut;e.target.textContent='Mặt Cắt: '+(isCut?'BẬT':'TẮT');const pl=clips();scene.traverse(o=>{if(o.isMesh&&o.material&&o.material!==oRingM){o.material.clippingPlanes=pl;o.material.needsUpdate=true}})};
+document.getElementById('bAnn').onclick=e=>{showAnn=!showAnn;e.target.textContent='Chú Thích 3D: '+(showAnn?'BẬT':'TẮT')};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const clk=new THREE.Clock();
+(function anim(){requestAnimationFrame(anim);const dt=Math.min(clk.getDelta(),.05);
+cEx+=(tEx-cEx)*.12;mods.top.position.y=cEx*1.8;mods.c3.position.y=cEx*.9;mods.c1.position.y=-cEx*.9;mods.bot.position.y=-cEx*1.8;im.visible=cEx<.14;
+if(mode==='flush'){fTim-=dt;sLvl=Math.max(.02,sLvl-dt*.32);if(fTim<=0)setMode('filter')}
+else if(mode==='back'){sLvl=Math.max(.02,sLvl-dt*.14)}
+if(mode!=='pause'){for(let i=0;i<PC;i++){const p=pts[i];let col=cW;
+if(mode==='filter'){if(p.st==='in'){p.pos.x+=dt*2.4*p.sp;if(p.pos.x>=-.9)p.st='sw';col=p.type==='silt'?cS:(p.type==='yel'?cY:cW)}
+else if(p.st==='sw'){p.a+=dt*5.5*p.sp;p.rad=Math.max(.12,p.rad-dt*.55);p.pos.set(Math.cos(p.a)*p.rad,p.pos.y-dt*.35,Math.sin(p.a)*p.rad);if(p.rad<=.22&&p.pos.y<=2.35)p.st='dn';col=p.type==='silt'?cS:(p.type==='yel'?cY:cW)}
+else if(p.st==='dn'){p.pos.y-=dt*3.8*p.sp;if(p.pos.y<=-3.05){p.st=(p.type==='silt'&&Math.random()<.72)?'set':'up';p.rad=.4+Math.random()*.8}col=p.type==='silt'?cS:(p.type==='yel'?cY:cW)}
+else if(p.st==='set'){if(p.pos.y>-3.35+sLvl*.6){p.pos.y-=dt*.9;p.rad=Math.max(.15,p.rad-dt*.3);p.pos.x=Math.cos(p.a)*p.rad;p.pos.z=Math.sin(p.a)*p.rad}else{sLvl=Math.min(1,sLvl+.00025);rst(p)}col=cS}
+else if(p.st==='up'){p.pos.y+=dt*1.45*p.sp;p.a+=dt*.6;p.pos.x=Math.cos(p.a)*p.rad;p.pos.z=Math.sin(p.a)*p.rad;col=p.pos.y>1.2?cC:(p.type==='silt'?cS:(p.type==='yel'?cY:cW));if(p.pos.y>=1.88){p.st='out';p.pos.set(1.4,1.88,0)}}
+else{p.pos.x+=dt*2.2*p.sp;if(p.pos.x>2.7)rst(p);col=cC}}
+else if(mode==='flush'){p.pos.y-=dt*4.2*p.sp;p.rad=Math.max(.05,p.rad-dt*1.2);p.pos.x=Math.cos(p.a)*p.rad;p.pos.z=Math.sin(p.a)*p.rad;if(p.pos.y<-4.3)p.pos.y=-2.2;col=cS}
+else{p.pos.y-=dt*2.6*p.sp;p.a+=dt*2;p.pos.x=Math.cos(p.a)*p.rad;p.pos.z=Math.sin(p.a)*p.rad;if(p.pos.y<-4.2)p.pos.y=1.9;col=p.pos.y<-.8?cS:cC}
+const sc=(isCut&&p.pos.z>.08&&p.st!=='in')?.001:1;dm.position.copy(p.pos);dm.scale.setScalar(sc);dm.updateMatrix();im.setMatrixAt(i,dm.matrix);im.setColorAt(i,col)}
+im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}
+sludge.scale.set(.4+sLvl*.65,.15+sLvl*1.1,.4+sLvl*.65);sludge.position.y=-3.45+sLvl*.32;
+const pct=Math.round(sLvl*100);document.getElementById('sTxt').textContent=pct+'%';document.getElementById('sBar').style.width=pct+'%';
+controls.update();
+anns.forEach(a=>{if(!showAnn){a.el.style.opacity='0';return}const v=a.o.clone();v.y+=a.m.position.y;v.project(camera);if(v.z>1)a.el.style.opacity='0';else{a.el.style.opacity='1';a.el.style.left=(v.x*.5+.5)*innerWidth+'px';a.el.style.top=(-v.y*.5+.5)*innerHeight+'px'}});
+renderer.render(scene,camera)})();
+<\/script></body></html>`;
+
+        const viewerFrame = document.getElementById('viewer-frame');
+        window.switch3DTab = function (key) {
+            const tStd = document.getElementById('tab3DStandard');
+            const tPro = document.getElementById('tab3DProV2');
+            if (key === 'prov2') {
+                tPro.classList.add('active'); tPro.classList.remove('text-slate-700');
+                tStd.classList.remove('active'); tStd.classList.add('text-slate-700');
+                viewerFrame.srcdoc = PROV2_SRCDOC;
+            } else {
+                tStd.classList.add('active'); tStd.classList.remove('text-slate-700');
+                tPro.classList.remove('active'); tPro.classList.add('text-slate-700');
+                viewerFrame.srcdoc = STANDARD_SRCDOC;
+            }
+        };
+        window.view3DModel = function (key) {
+            window.switch3DTab(key);
+            document.getElementById('3d-showcase').scrollIntoView({ behavior: 'smooth' });
+        };
+        // Load mặc định Standard
+        viewerFrame.srcdoc = STANDARD_SRCDOC;
+
+        /* ---------- 6. FORM ĐẶT HÀNG & TÓM TẮT ---------- */
+        const prodStandard = document.getElementById('prodStandard');
+        const prodProV2 = document.getElementById('prodProV2');
+        const fQuantity = document.getElementById('fQuantity');
+        const sumTitle = document.getElementById('sumTitle');
+        const sumBadge = document.getElementById('sumBadge');
+        const sumDesc = document.getElementById('sumDesc');
+        const sumQty = document.getElementById('sumQty');
+        const orderForm = document.getElementById('orderForm');
+        const orderMessage = document.getElementById('orderMessage');
+
+        function syncSummary() {
+            const isPro = prodProV2.checked;
+            sumTitle.textContent = isPro ? 'ClearWater - Pro V2' : 'ClearWater - Bản Cơ bản (Standard)';
+            sumBadge.textContent = isPro ? 'Bão lũ / Chống nghẹt phù sa' : 'Leo núi / Trekking';
+            sumBadge.className = isPro
+                ? 'shrink-0 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[11px] font-bold'
+                : 'shrink-0 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold';
+            sumDesc.textContent = isPro
+                ? 'Kết cấu lọc ngược (Up-flow) kết hợp xoáy ly tâm, phễu lắng phù sa 45° và van xả cặn đáy cho nguồn nước đục nhiều bùn cặn.'
+                : 'Thiết kế gọn nhẹ, tối ưu bỏ balo cho các chuyến leo núi, trekking, cắm trại với nguồn nước ít phù sa.';
+            sumQty.textContent = Math.max(1, parseInt(fQuantity.value, 10) || 1) + ' bộ';
         }
-        
-        let az=.7,el=.25,dist=13;
-        vc.onpointerdown=ev=>{if(ev.target.id!=='c')return; vc.setPointerCapture(ev.pointerId);vc._d=1;vc._x=ev.clientX;vc._y=ev.clientY;cv.style.cursor='grabbing'};
-        vc.onpointerup=ev=>{vc._d=0;vc.style.cursor='grab';if(Math.hypot(ev.clientX-vc._x,ev.clientY-vc._y)<5){const n=pickName(ev.clientX,ev.clientY);select(n&&n!==sel?n:null)}};
-        vc.onwheel=ev=>{
-            if(ev.target.closest('#info') || ev.target.closest('#ctl')) return;
-            ev.preventDefault();dist=Math.min(26,Math.max(4,dist+ev.deltaY*.01))
+        prodStandard.addEventListener('change', syncSummary);
+        prodProV2.addEventListener('change', syncSummary);
+        fQuantity.addEventListener('input', syncSummary);
+
+        window.selectOrderProduct = function (val) {
+            if (val === 'ClearWater - Pro V2') prodProV2.checked = true;
+            else prodStandard.checked = true;
+            syncSummary();
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
         };
-        vc.onpointermove=ev=>{if(vc._d){az-=ev.movementX*.008;el=Math.min(1.4,Math.max(-.3,el+ev.movementY*.006));tip.style.display='none';return}
-            const n=pickName(ev.clientX,ev.clientY);if(n){
-                const rect = vc.getBoundingClientRect();
-                tip.textContent=n;tip.style.cssText+=`display:block;left:${ev.clientX - rect.left +12}px;top:${ev.clientY - rect.top +12}px`
-            }else tip.style.display='none'
-        };
-        
-        function size(){R.setSize(vc.clientWidth,vc.clientHeight,false);cam.aspect=vc.clientWidth/vc.clientHeight;cam.updateProjectionMatrix()}
-        addEventListener('resize',size);size();
-        
-        let t0=performance.now();
-        (function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-t0)/1000);t0=t;
-        ee+=(e-ee)*Math.min(1,dt*6);
-        parts.forEach(p=>p.position.copy(p.userData.dir).multiplyScalar(ee));
-        lv.rotation.z=on?-1.2:0;
-        if(on&&ee<.05){lvl-=dt*.012;if(lvl<.2)lvl=1}
-        water.scale.y=lvl;water.position.y=5.6*(1-lvl);
-        ds.forEach(d=>{if(!d.a&&on&&ee<.05&&Math.random()<dt*9){d.a=1;d.x=(Math.random()-.5)*.25;d.z=(Math.random()-.5)*.25;d.m.position.set(d.x,5.6,d.z);d.m.visible=true}
-        if(d.a){const y=d.m.position.y,inL=y>1.2&&y<4.6,v=inL?.75:(y>4.6?1.8:3);d.m.position.y-=v*dt;
-        if(y<4.6&&y>1.2){d.m.position.x=d.x*3*(1+Math.sin(y*9)*.3);d.m.position.z=d.z*3}else if(y<=1.2){d.m.position.x*=1-dt*4;d.m.position.z*=1-dt*4}
-        d.m.material.color.lerpColors(c0,c1,Math.min(1,Math.max(0,(5.6-y)/4.4)));
-        if(y<-3.5){d.a=0;d.m.visible=false}}});
-        $('ro').textContent=on?(ee<.05?`Filtering · water left ${Math.round(lvl*100)}%`:'Filtering'):'Idle';
-        let gx=0,gy=3.2+ee*3,gz=0,gd=dist;
-        if(sel){const p=parts.find(q=>q.userData.name===sel);gx=p.position.x+p.userData.fo.x;gy=p.position.y+p.userData.fo.y;gz=p.userData.fo.z;gd=Math.max(4,dist*.45)}
-        const k=Math.min(1,dt*5);ct.x+=(gx-ct.x)*k;ct.y+=(gy-ct.y)*k;ct.z+=(gz-ct.z)*k;cd+=(gd-cd)*k;
-        cam.position.set(ct.x+cd*Math.cos(el)*Math.sin(az),ct.y+cd*Math.sin(el),ct.z+cd*Math.cos(el)*Math.cos(az));cam.lookAt(ct);
-        R.render(S,cam)})(t0);
+
+        function showOrderMsg(kind, html) {
+            orderMessage.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-amber-50', 'border-amber-300', 'text-amber-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+            if (kind === 'ok') orderMessage.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+            else if (kind === 'warn') orderMessage.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+            else orderMessage.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+            orderMessage.innerHTML = html;
+        }
+
+        orderForm.addEventListener('submit', async function (ev) {
+            ev.preventDefault();
+            const fd = new FormData(orderForm);
+            // Đóng gói payload đúng thứ tự cột: name, phone, email, address, quantity, note, product
+            const payload = {
+                name: (fd.get('name') || '').trim(),
+                phone: (fd.get('phone') || '').trim(),
+                email: (fd.get('email') || '').trim(),
+                address: (fd.get('address') || '').trim(),
+                quantity: Math.max(1, parseInt(fd.get('quantity'), 10) || 1),
+                note: (fd.get('note') || '').trim(),
+                product: fd.get('product') || 'ClearWater - Bản Cơ bản (Standard)'
+            };
+
+            if (!payload.name || payload.phone.replace(/\D/g, '').length < 8 || !payload.address) {
+                showOrderMsg('err', 'Vui lòng điền đầy đủ <strong>Họ và tên</strong>, <strong>Số điện thoại</strong> (ít nhất 8 chữ số) và <strong>Địa chỉ giao hàng</strong>.');
+                return;
+            }
+
+            if (!APPS_SCRIPT_URL) {
+                showOrderMsg('warn', '<strong>Chưa gắn link Web App Apps Script.</strong> Biến <code>APPS_SCRIPT_URL</code> hiện đang để trống nên đơn hàng chưa được gửi đi. Vui lòng dán URL Web App Google Apps Script vào mã nguồn để kích hoạt gửi đơn thật.');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang gửi đơn hàng...';
+
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                showOrderMsg('ok', `<strong>Đã gửi đơn hàng!</strong> Cảm ơn <b>${payload.name.replace(/</g, '&lt;')}</b> đã đặt <b>${payload.quantity} bộ ${payload.product}</b>.`);
+                orderForm.reset();
+                syncSummary();
+            } catch (e) {
+                showOrderMsg('err', 'Không thể gửi đơn hàng lúc này. Vui lòng thử lại sau.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Gửi Đặt Hàng';
+            }
+        });
+    })();
     </script>
 </body>
 </html>
