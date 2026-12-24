@@ -2660,7 +2660,7 @@
         gradient: 'radial-gradient(circle at 30% 25%, #22d3ee, #0284c7 55%, #0f172a 100%)',
         badgeClass: 'border-cyan-400/40 bg-cyan-500/15 text-cyan-300',
         task: 'Leader, thiết kế 3D sản phẩm và sản xuất video.',
-        skills: ['Leader', 'CAD / 3D', 'Sản xuất video']
+        skills: ['Leader', 'CAD / 3D', 'Editor']
       },
       {
         name: 'Võ Minh Hiếu',
@@ -2740,13 +2740,15 @@
                   <span class="font-display text-5xl font-extrabold text-white tracking-wider drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">${m.initials}</span>
                 </div>
                 <img
-                  src="${m.photo}"
-                  alt="Ảnh chân dung ${m.name}"
-                  loading="lazy"
-                  decoding="async"
-                  class="absolute inset-0 w-full h-full object-cover object-top"
-                  onerror="this.remove();"
-                />
+                  <img
+  src="${m.photo}"
+  alt="Ảnh chân dung ${m.name}"
+  loading="lazy"
+  decoding="async"
+  class="absolute inset-0 w-full h-full object-cover"
+  style="object-position: ${m.pos || '50% 25%'};"
+  onerror="this.remove();"
+/>
               </div>
               <div class="p-5 flex-1 flex flex-col items-center justify-center text-center">
                 <h3 class="font-display text-lg font-bold text-white leading-snug">${m.name}</h3>
