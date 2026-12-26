@@ -396,7 +396,6 @@
               <div class="mb-4 aspect-video w-full rounded-xl overflow-hidden relative bg-[#040d1a] border border-cyan-500/20">
                 <div class="w-full h-full">
                   <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" class="w-full h-full block" role="img" aria-label="Minh họa hydro-hologram bão lũ miền Trung và ống lọc ngược V2">
-                  <svg viewBox="0 0 640 360" class="w-full h-full block" role="img" aria-label="Minh họa hydro-hologram bão lũ miền Trung và ống lọc ngược V2">
                     <defs>
                       <linearGradient id="floodSky" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stop-color="#040d1a" />
@@ -530,7 +529,6 @@
               <div class="mb-4 aspect-video w-full rounded-xl overflow-hidden relative bg-[#040d1a] border border-emerald-500/20">
                 <div class="w-full h-full">
                   <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" class="w-full h-full block" role="img" aria-label="Minh họa hydro-hologram trekking núi rừng và ống lọc V1.5">
-                  <svg viewBox="0 0 640 360" class="w-full h-full block" role="img" aria-label="Minh họa hydro-hologram trekking núi rừng và ống lọc V1.5">
                     <defs>
                       <linearGradient id="trekSky" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stop-color="#040d1a" />
@@ -580,14 +578,14 @@
                       <rect x="2" y="28" width="92" height="18" rx="9" fill="#fb923c" stroke="#fed7aa" stroke-width="1.2" />
                       <!-- Fabric pouch curve -->
                       <path d="M14,46 Q48,76 82,46" fill="rgba(226,232,240,0.2)" stroke="#e2e8f0" stroke-width="1.4" />
-                      <!-- Quartz sand -->
-                      <rect x="16" y="84" width="64" height="32" rx="3" fill="rgba(217,119,6,0.4)" stroke="#fb923c" stroke-width="1" />
+                      <!-- Gravel / scrubber (top after swap) -->
+                      <rect x="16" y="84" width="64" height="32" rx="3" fill="rgba(100,116,139,0.55)" stroke="#94a3b8" stroke-width="1" />
                       <line x1="14" y1="118" x2="82" y2="118" stroke="#ef4444" stroke-width="3" />
                       <!-- Activated carbon -->
                       <rect x="16" y="122" width="64" height="38" rx="3" fill="rgba(15,23,42,0.96)" stroke="#38bdf8" stroke-width="1" />
                       <line x1="14" y1="162" x2="82" y2="162" stroke="#ef4444" stroke-width="3" />
-                      <!-- Gravel / scrubber -->
-                      <rect x="16" y="166" width="64" height="28" rx="3" fill="rgba(100,116,139,0.55)" stroke="#94a3b8" stroke-width="1" />
+                      <!-- Quartz sand (bottom after swap) -->
+                      <rect x="16" y="166" width="64" height="28" rx="3" fill="rgba(217,119,6,0.4)" stroke="#fb923c" stroke-width="1" />
                       <!-- Funnel & clean droplet -->
                       <polygon points="8,200 88,200 60,226 36,226" fill="rgba(51,65,85,0.85)" stroke="#34d399" stroke-width="1.4" />
                       <path d="M48,236 C43,244 40,248 40,252 C40,256 44,260 48,260 C52,260 56,256 56,252 C56,248 53,244 48,236 Z" fill="#22d3ee" />
@@ -637,7 +635,7 @@
               <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300">BỐI CẢNH A</span>
               <h3 class="font-display text-2xl font-bold text-white">Xử lý nước lũ đục giàu phù sa</h3>
               <p class="text-sm text-slate-300 leading-relaxed">
-                Phiên bản <strong class="text-cyan-300">ClearWater V2 Plus</strong> giải quyết hiện tượng tắc bùn bằng cửa nạp tiếp tuyến tạo dòng xoáy ly tâm, ống dẫn tâm đưa nước thẳng xuống phễu lắng 45° rồi mới dâng ngược qua lõi xếp ly 28 cánh, than hoạt tính và cát thạch anh.
+                Phiên bản <strong class="text-cyan-300">ClearWater V2 Plus</strong> giải quyết hiện tượng tắc bùn bằng cửa nạp tiếp tuyến tạo dòng xoáy ly tâm, ống dẫn tâm đưa nước thẳng xuống phễu lắng 45° rồi mới dâng ngược qua lõi xếp ly 28 cánh, cát thạch anh và than hoạt tính.
               </p>
               <a href="#models-3d" class="inline-flex items-center min-h-[40px] text-sm font-semibold text-cyan-300 hover:text-cyan-200">Xem mô hình Demo 3 (V2 Plus) →</a>
             </div>
@@ -824,7 +822,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-300 mb-2">Team ClearWater</p>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">5  Water-Cleaners </h2>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">5 Water-Cleaners</h2>
           <p class="mt-2.5 text-sm sm:text-base text-slate-400">
             Chạm vào từng thẻ để xem chi tiết vai trò và nhiệm vụ phân công.
           </p>
@@ -1323,13 +1321,13 @@
       clothMesh.position.y = 1.48;
       modules.cloth.add(clothMesh);
 
-      // Layer 2: Coarse sand
-      const sandMesh = new THREE.Mesh(
+      // Layer 2: River gravel (đổi lên trên thay vị trí cát)
+      const gravelMesh = new THREE.Mesh(
         new THREE.CylinderGeometry(1.33, 1.33, 0.92, 36),
-        new THREE.MeshStandardMaterial({ map: createGranularTex('#d4a359', '#fef08a', '#92400e'), roughness: 0.92, clippingPlanes: getPlanes() })
+        new THREE.MeshStandardMaterial({ map: createGranularTex('#94a3b8', '#475569', '#e2e8f0'), roughness: 0.82, clippingPlanes: getPlanes() })
       );
-      sandMesh.position.y = 0.65;
-      modules.sand.add(sandMesh);
+      gravelMesh.position.y = 0.65;
+      modules.gravel.add(gravelMesh);
 
       // Layer 3: Crushed charcoal
       const charcoalMesh = new THREE.Mesh(
@@ -1339,13 +1337,13 @@
       charcoalMesh.position.y = -0.35;
       modules.charcoal.add(charcoalMesh);
 
-      // Layer 4: River gravel support
-      const gravelMesh = new THREE.Mesh(
+      // Layer 4: Coarse sand (đổi xuống đáy thay vị trí sỏi, vát côn khớp cổ chai PET)
+      const sandMesh = new THREE.Mesh(
         new THREE.CylinderGeometry(1.31, 0.62, 0.85, 36),
-        new THREE.MeshStandardMaterial({ map: createGranularTex('#94a3b8', '#475569', '#e2e8f0'), roughness: 0.82, clippingPlanes: getPlanes() })
+        new THREE.MeshStandardMaterial({ map: createGranularTex('#d4a359', '#fef08a', '#92400e'), roughness: 0.92, clippingPlanes: getPlanes() })
       );
-      gravelMesh.position.y = -1.28;
-      modules.gravel.add(gravelMesh);
+      sandMesh.position.y = -1.28;
+      modules.sand.add(sandMesh);
 
       // Receiving cup
       const cupGlass = new THREE.Mesh(
@@ -1399,9 +1397,9 @@
 
       const annData = [
         { text: 'Bông / Vải lót thô (giữ rác lớn)', target: modules.cloth, offset: new THREE.Vector3(-1.45, 1.48, 0) },
-        { text: 'Lớp cát sạch tự nhiên', target: modules.sand, offset: new THREE.Vector3(1.45, 0.65, 0) },
+        { text: 'Lớp sỏi lọc thô phía trên', target: modules.gravel, offset: new THREE.Vector3(1.45, 0.65, 0) },
         { text: 'Than củi nghiền phổ thông', target: modules.charcoal, offset: new THREE.Vector3(-1.45, -0.35, 0) },
-        { text: 'Sỏi đỡ thoát nước xuống cổ chai', target: modules.gravel, offset: new THREE.Vector3(1.35, -1.28, 0) },
+        { text: 'Lớp cát sạch lọc tinh (đáy chai)', target: modules.sand, offset: new THREE.Vector3(1.35, -1.28, 0) },
         { text: 'Cổ chai PET đục lỗ thoát nước', target: modules.cup, offset: new THREE.Vector3(-1.2, -3.55, 0) }
       ];
       let showAnn = true;
@@ -1453,9 +1451,9 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         currentExplode += (targetExplode - currentExplode) * 0.12;
         modules.cloth.position.y = currentExplode * 1.3;
-        modules.sand.position.y = currentExplode * 0.55;
+        modules.gravel.position.y = currentExplode * 0.55;
         modules.charcoal.position.y = -currentExplode * 0.15;
-        modules.gravel.position.y = -currentExplode * 0.85;
+        modules.sand.position.y = -currentExplode * 0.85;
         modules.cup.position.y = -currentExplode * 1.45;
         inst.visible = currentExplode < 0.12;
 
@@ -1670,18 +1668,20 @@
       mudCakeMesh.position.y = capBaseY - 0.02;
       modules.siltCap.add(mudCakeMesh);
 
-      const sandY = 1.25, sandH = 0.95;
-      const sandMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(R_INNER, R_INNER, sandH, 40),
-        new THREE.MeshStandardMaterial({ map: createGranularTexture('#d4a359', '#fef08a', '#92400e'), roughness: 0.9, clippingPlanes: getActiveClipPlanes() })
+      // Tầng 1 (trên cùng): Sỏi đỡ / Cọ xoong lọc thô (33mm) + Đĩa lưới ngăn đỏ
+      const gravelY = 1.305, gravelH = 0.78;
+      const gravelMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(R_INNER, R_INNER, gravelH, 40),
+        new THREE.MeshStandardMaterial({ map: createGranularTexture('#94a3b8', '#475569', '#e2e8f0'), roughness: 0.8, clippingPlanes: getActiveClipPlanes() })
       );
-      sandMesh.position.y = sandY;
-      modules.sandLayer.add(sandMesh);
+      gravelMesh.position.y = gravelY;
+      modules.gravelLayer.add(gravelMesh);
       const sep1 = new THREE.Mesh(new THREE.CylinderGeometry(R_INNER + 0.01, R_INNER + 0.01, 0.07, 40), redSeparatorMat);
-      sep1.position.y = sandY - sandH / 2 - 0.035;
-      modules.sandLayer.add(sep1);
+      sep1.position.y = gravelY - gravelH / 2 - 0.035;
+      modules.gravelLayer.add(sep1);
 
-      const carbonY = 0.05, carbonH = 1.25;
+      // Tầng 2 (giữa): Than hoạt tính gáo dừa/trấu (55mm) + Đĩa lưới ngăn đỏ
+      const carbonY = 0.22, carbonH = 1.25;
       const carbonMesh = new THREE.Mesh(
         new THREE.CylinderGeometry(R_INNER, R_INNER, carbonH, 40),
         new THREE.MeshStandardMaterial({ map: createGranularTexture('#1e293b', '#090d16', '#475569'), roughness: 0.85, clippingPlanes: getActiveClipPlanes() })
@@ -1692,16 +1692,17 @@
       sep2.position.y = carbonY - carbonH / 2 - 0.035;
       modules.carbonLayer.add(sep2);
 
-      const gravelY = -1.05, gravelH = 0.78;
-      const gravelMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(R_INNER, R_INNER, gravelH, 40),
-        new THREE.MeshStandardMaterial({ map: createGranularTexture('#94a3b8', '#475569', '#e2e8f0'), roughness: 0.8, clippingPlanes: getActiveClipPlanes() })
+      // Tầng 3 (dưới cùng): Cát thạch anh lọc tinh (45mm) + Đĩa lưới đáy đỏ
+      const sandY = -0.95, sandH = 0.95;
+      const sandMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(R_INNER, R_INNER, sandH, 40),
+        new THREE.MeshStandardMaterial({ map: createGranularTexture('#d4a359', '#fef08a', '#92400e'), roughness: 0.9, clippingPlanes: getActiveClipPlanes() })
       );
-      gravelMesh.position.y = gravelY;
-      modules.gravelLayer.add(gravelMesh);
+      sandMesh.position.y = sandY;
+      modules.sandLayer.add(sandMesh);
       const sep3 = new THREE.Mesh(new THREE.CylinderGeometry(R_INNER + 0.01, R_INNER + 0.01, 0.07, 40), redSeparatorMat);
-      sep3.position.y = gravelY - gravelH / 2 - 0.035;
-      modules.gravelLayer.add(sep3);
+      sep3.position.y = sandY - sandH / 2 - 0.035;
+      modules.sandLayer.add(sep3);
 
       const funnelY = -1.92, funnelH = 0.85;
       const funnelMesh = new THREE.Mesh(new THREE.CylinderGeometry(R_OUTER + 0.03, 0.34, funnelH, 48, 1, true), pvcDarkMat);
@@ -1799,7 +1800,7 @@
               p.pos.y -= dt * 1.75 * p.speed * flowFactor;
               p.pos.x = Math.cos(p.angle) * p.radius;
               p.pos.z = Math.sin(p.angle) * p.radius;
-              color = p.pos.y > 0.75 ? COLOR_FLOOD : (p.pos.y > -0.6 ? COLOR_FILTER : COLOR_CLEAN);
+              color = p.pos.y > 0.9 ? COLOR_FLOOD : (p.pos.y > -0.45 ? COLOR_FILTER : COLOR_CLEAN);
               if (p.pos.y <= -1.45) p.radius = Math.max(0.08, p.radius - dt * 2.2);
               if (p.pos.y <= -2.35) { p.stage = 'dripping'; p.pos.set((Math.random() - 0.5) * 0.25, -2.55, (Math.random() - 0.5) * 0.25); }
             } else if (p.stage === 'dripping') {
@@ -1842,10 +1843,10 @@
 
       const annotationsData = [
         { text: 'Nắp chụp vải không dệt + Dây chun (Tháo giũ 5s)', target: modules.siltCap, offset: new THREE.Vector3(-1.6, 2.85, 0) },
-        { text: 'Tầng 1: Cát thạch anh (45mm)', target: modules.sandLayer, offset: new THREE.Vector3(1.5, 1.25, 0) },
-        { text: 'Đĩa lưới ngăn chống trộn tầng', target: modules.sandLayer, offset: new THREE.Vector3(-1.5, 0.74, 0) },
-        { text: 'Tầng 2: Than hoạt tính gáo dừa/trấu (55mm)', target: modules.carbonLayer, offset: new THREE.Vector3(1.5, 0.05, 0) },
-        { text: 'Tầng 3: Sỏi đỡ / Cọ xoong (33mm)', target: modules.gravelLayer, offset: new THREE.Vector3(-1.5, -1.05, 0) },
+        { text: 'Tầng 1: Sỏi đỡ / Cọ xoong lọc thô (33mm)', target: modules.gravelLayer, offset: new THREE.Vector3(1.5, 1.305, 0) },
+        { text: 'Đĩa lưới ngăn chống trộn tầng', target: modules.gravelLayer, offset: new THREE.Vector3(-1.5, 0.88, 0) },
+        { text: 'Tầng 2: Than hoạt tính gáo dừa/trấu (55mm)', target: modules.carbonLayer, offset: new THREE.Vector3(1.5, 0.22, 0) },
+        { text: 'Tầng 3: Cát thạch anh lọc tinh (45mm)', target: modules.sandLayer, offset: new THREE.Vector3(-1.5, -0.95, 0) },
         { text: 'Phễu thu PVC 90/27mm + Vòi nước sạch', target: modules.funnelSpout, offset: new THREE.Vector3(1.3, -2.05, 0) },
         { text: 'Cốc hứng nước sau lọc (Đem đun sôi)', target: modules.beaker, offset: new THREE.Vector3(-1.2, -3.7, 0) }
       ];
@@ -1910,9 +1911,9 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         currentExplode += (targetExplode - currentExplode) * 0.12;
         if (simMode !== 'shake') modules.siltCap.position.y = currentExplode * 1.65;
-        modules.sandLayer.position.y = currentExplode * 0.85;
+        modules.gravelLayer.position.y = currentExplode * 0.85;
         modules.carbonLayer.position.y = currentExplode * 0.1;
-        modules.gravelLayer.position.y = -currentExplode * 0.65;
+        modules.sandLayer.position.y = -currentExplode * 0.65;
         modules.funnelSpout.position.y = -currentExplode * 1.4;
         modules.beaker.position.y = -currentExplode * 2.1;
         particleGroup.visible = currentExplode < 0.12;
@@ -2125,7 +2126,7 @@
       centralPipe.position.y = -0.35;
       modules.topCap.add(centralPipe);
 
-      // Chamber 3: quartz sand + clean outlet
+      // Chamber 3 (trên cùng): Than hoạt tính + Vòi nước sạch (đưa cát xuống dưới than)
       const c3Height = 1.35, c3Y = 1.5;
       const c3Wall = new THREE.Mesh(new THREE.CylinderGeometry(R_OUTER, R_OUTER, c3Height, 48, 1, true), shellMaterial);
       c3Wall.position.y = c3Y;
@@ -2139,12 +2140,10 @@
       );
       outletPipe.rotation.z = Math.PI / 2; outletPipe.position.set(1.95, c3Y + 0.38, 0);
       modules.chamber3.add(outletPipe);
-      modules.chamber3.add(createAnnular(R_INNER - 0.04, R_PIPE + 0.04, 0.85, new THREE.MeshStandardMaterial({ map: createGranularTexture('#d4a359', '#fef08a', '#92400e'), roughness: 0.9, clippingPlanes: getActiveClipPlanes() }), c3Y - 0.12));
-      const fabMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85, clippingPlanes: getActiveClipPlanes() });
-      modules.chamber3.add(createAnnular(R_INNER - 0.02, R_PIPE + 0.02, 0.08, fabMat, c3Y + 0.35));
-      modules.chamber3.add(createAnnular(R_INNER - 0.02, R_PIPE + 0.02, 0.08, fabMat, c3Y - 0.58));
+      modules.chamber3.add(createAnnular(R_INNER - 0.04, R_PIPE + 0.04, 0.90, new THREE.MeshStandardMaterial({ map: createGranularTexture('#1e293b', '#090d16', '#475569'), roughness: 0.85, clippingPlanes: getActiveClipPlanes() }), c3Y - 0.12));
+      modules.chamber3.add(createAnnular(R_INNER - 0.02, R_PIPE + 0.02, 0.96, new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35, clippingPlanes: getActiveClipPlanes() }), c3Y - 0.12));
 
-      // Chamber 2: activated carbon
+      // Chamber 2 (giữa): Cát thạch anh lọc tinh (nằm sau/dưới tầng than)
       const c2Height = 1.45, c2Y = 0.1;
       const c2Wall = new THREE.Mesh(new THREE.CylinderGeometry(R_OUTER, R_OUTER, c2Height, 48, 1, true), shellMaterial);
       c2Wall.position.y = c2Y;
@@ -2152,8 +2151,10 @@
       const oRing2 = new THREE.Mesh(new THREE.TorusGeometry(R_OUTER + 0.02, 0.055, 16, 48), oRingMat);
       oRing2.rotation.x = Math.PI / 2; oRing2.position.y = c2Y - c2Height / 2;
       modules.chamber2.add(oRing2);
-      modules.chamber2.add(createAnnular(R_INNER - 0.04, R_PIPE + 0.04, 1.15, new THREE.MeshStandardMaterial({ map: createGranularTexture('#1e293b', '#090d16', '#475569'), roughness: 0.85, clippingPlanes: getActiveClipPlanes() }), c2Y));
-      modules.chamber2.add(createAnnular(R_INNER - 0.02, R_PIPE + 0.02, 1.2, new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35, clippingPlanes: getActiveClipPlanes() }), c2Y));
+      modules.chamber2.add(createAnnular(R_INNER - 0.04, R_PIPE + 0.04, 1.05, new THREE.MeshStandardMaterial({ map: createGranularTexture('#d4a359', '#fef08a', '#92400e'), roughness: 0.9, clippingPlanes: getActiveClipPlanes() }), c2Y));
+      const fabMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85, clippingPlanes: getActiveClipPlanes() });
+      modules.chamber2.add(createAnnular(R_INNER - 0.02, R_PIPE + 0.02, 0.08, fabMat, c2Y + 0.57));
+      modules.chamber2.add(createAnnular(R_INNER - 0.02, R_PIPE + 0.02, 0.08, fabMat, c2Y - 0.57));
 
       // Chamber 1: 28-pleat star pre-filter + scrubber
       const c1Height = 1.45, c1Y = -1.35;
@@ -2284,9 +2285,9 @@
               p.pos.y += dt * 1.45 * p.speed;
               p.angle += dt * 0.6;
               p.pos.x = Math.cos(p.angle) * p.radius; p.pos.z = Math.sin(p.angle) * p.radius;
-              if (p.pos.y > -1.35 && p.type === 'silt') { if (Math.random() < 0.06) resetToInlet(p); color = C_SILT; }
-              else if (p.pos.y > 0.1 && p.type === 'yellow') { if (Math.random() < 0.08) resetToInlet(p); color = C_YEL; }
-              else if (p.pos.y > 1.2) color = C_CLEAN;
+              if (p.pos.y > -1.35 && p.type === 'silt') { if (Math.random() < (p.pos.y > -0.4 ? 0.1 : 0.05)) resetToInlet(p); color = C_SILT; }
+              else if (p.pos.y > 0.9 && p.type === 'yellow') { if (Math.random() < 0.1) resetToInlet(p); color = C_YEL; }
+              else if (p.pos.y > 1.45) color = C_CLEAN;
               else color = p.type === 'silt' ? C_SILT : (p.type === 'yellow' ? C_YEL : C_RAW);
               if (p.pos.y >= 1.88) { p.stage = 'outlet'; p.pos.set(1.4, 1.88, (Math.random() - 0.5) * 0.15); }
             } else if (p.stage === 'outlet') {
@@ -2324,8 +2325,8 @@
         { text: 'Lưới chắn rác hình nón', target: modules.topCap, offset: new THREE.Vector3(0.4, 2.6, 0) },
         { text: 'Ống dẫn tâm xuống phễu đáy', target: modules.topCap, offset: new THREE.Vector3(0, 0.5, 0) },
         { text: 'Vòi nước sạch đầu ra', target: modules.chamber3, offset: new THREE.Vector3(2.1, 1.88, 0) },
-        { text: 'Tầng 3: Cát thạch anh lọc tinh', target: modules.chamber3, offset: new THREE.Vector3(-1.55, 1.5, 0) },
-        { text: 'Tầng 2: Than hoạt tính', target: modules.chamber2, offset: new THREE.Vector3(1.55, 0.1, 0) },
+        { text: 'Tầng 3: Than hoạt tính khử mùi/độc tố', target: modules.chamber3, offset: new THREE.Vector3(-1.55, 1.5, 0) },
+        { text: 'Tầng 2: Cát thạch anh lọc tinh', target: modules.chamber2, offset: new THREE.Vector3(1.55, 0.1, 0) },
         { text: 'Tầng 1: Vải xếp ly 28 cánh', target: modules.chamber1, offset: new THREE.Vector3(-1.55, -1.35, 0) },
         { text: 'Phễu lắng 45° + Van xả đáy', target: modules.bottomFunnel, offset: new THREE.Vector3(1.1, -3.1, 0) }
       ];
@@ -2646,7 +2647,7 @@
     }
 
     // =========================================================================
-    // DANH SÁCH 5 THÀNH VIÊN (ĐƯỜNG DẪN ẢNH TĨNH TRONG THƯ MỤC images/)
+    // DANH SÁCH 5 THÀNH VIÊN (GIỮ NGUYÊN TÊN FILE ẢNH & CĂN VỊ TRÍ KHUNG HÌNH)
     // =========================================================================
     const TEAM_MEMBERS = [
       {
@@ -2725,7 +2726,7 @@
     }
 
     // =========================================================================
-    // 7. 5 THÀNH VIÊN — THẺ LẬT 3D READ-ONLY (CHỈ DÙNG images/ + FALLBACK MONOGRAM)
+    // 7. 5 THÀNH VIÊN — THẺ LẬT 3D READ-ONLY (CĂN KHUNG ẢNH THEO TỪNG NGƯỜI)
     // =========================================================================
     const teamGrid = document.getElementById('teamGrid');
 
@@ -2740,15 +2741,14 @@
                   <span class="font-display text-5xl font-extrabold text-white tracking-wider drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">${m.initials}</span>
                 </div>
                 <img
-                  <img
-  src="${m.photo}"
-  alt="Ảnh chân dung ${m.name}"
-  loading="lazy"
-  decoding="async"
-  class="absolute inset-0 w-full h-full object-cover"
-  style="object-position: ${m.pos || '50% 25%'};"
-  onerror="this.remove();"
-/>
+                  src="${m.photo}"
+                  alt="Ảnh chân dung ${m.name}"
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute inset-0 w-full h-full object-cover"
+                  style="object-position: ${m.pos || '50% 25%'};"
+                  onerror="this.remove();"
+                />
               </div>
               <div class="p-5 flex-1 flex flex-col items-center justify-center text-center">
                 <h3 class="font-display text-lg font-bold text-white leading-snug">${m.name}</h3>
